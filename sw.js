@@ -1,10 +1,9 @@
-const CACHE_NAME = 'oraripro-v3-1-cache-v2';
+const CACHE_NAME = 'oraripro-v3-1-cache-v3';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon.png'
 ];
 
 self.addEventListener('install', (event) => {

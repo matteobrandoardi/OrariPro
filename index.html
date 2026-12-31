@@ -10,6 +10,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Chart.js per grafico ore mensili (solo su app, nascosto in stampa) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -560,24 +562,10 @@
                                     Salva Impostazioni
                                 </button>
                                 <button type="button" onclick="logoutAccount()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm py-2.5 px-5 rounded-xl transition-colors cursor-pointer">
-                                    🚪 Esci / Reset locale
+                                    🚪 Esci
                                 </button>
                             </div>
                         </form>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <h3 class="text-base font-extrabold text-slate-900">Esportazione &amp; Backup</h3>
-                        <p class="text-xs text-slate-500">Salva o ripristina un backup completo dei tuoi dati in JSON (sincronizzato anche su Firestore se connesso).</p>
-                        <div class="flex flex-wrap gap-2.5">
-                            <button type="button" onclick="exportBackupJSON()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
-                                ⬇️ Backup JSON
-                            </button>
-                            <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
-                                ⬆️ Ripristina JSON
-                                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
-                            </label>
-                        </div>
                     </div>
 
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
@@ -599,6 +587,20 @@
                         <div class="pt-3 border-t border-slate-100">
                             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Feste Comandate Italiane</p>
                             <div id="national-holidays-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                        <h3 class="text-base font-extrabold text-slate-900">Esportazione &amp; Backup</h3>
+                        <p class="text-xs text-slate-500">Salva o ripristina un backup completo dei tuoi dati in JSON (sincronizzato anche su Firestore se connesso).</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" onclick="exportBackupJSON()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                ⬇️ Backup JSON
+                            </button>
+                            <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                ⬆️ Ripristina JSON
+                                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                            </label>
                         </div>
                     </div>
                 </section>
@@ -640,24 +642,7 @@
                     <input type="email" id="onb-email" required placeholder="tua.email@dominio.it" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Ingresso</label>
-                        <input type="time" id="onb-in" value="08:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Inizio Pausa</label>
-                        <input type="time" id="onb-bs" value="12:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Fine Pausa</label>
-                        <input type="time" id="onb-be" value="13:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Uscita</label>
-                        <input type="time" id="onb-out" value="17:30" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
-                    </div>
-                </div>
+
 
                 <button type="submit" class="w-full bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm cursor-pointer">
                     Completa registrazione e attiva
@@ -1171,14 +1156,92 @@
             });
         }
 
-        function sendEmailReport() {
-            const days = getMonthDays(selectedMonth);
+        function buildReportPDFBlob(monthLabel, employeeName, days) {
+            const jspdfLib = window.jspdf?.jsPDF;
+            if (!jspdfLib) return null;
+            const doc = new jspdfLib({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.text(`Consegna Orari — ${employeeName}`, 14, 16);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.text(`Mese: ${monthLabel} · Generato il ${new Date().toLocaleDateString('it-IT')}`, 14, 22);
+
             let tOrd = 0, tStr = 0, tPerm = 0, tMal = 0, tFer = 0;
-            days.forEach(d => { tOrd += d.calc.ord; tStr += d.calc.str; tPerm += d.calc.perm; tMal += d.calc.mal; tFer += d.calc.fer; });
+            const rows = days.map(d => {
+                tOrd += d.calc.ord; tStr += d.calc.str; tPerm += d.calc.perm; tMal += d.calc.mal; tFer += d.calc.fer;
+                const pauseStr = (d.entry.breakStart && d.entry.breakEnd) ? ` (${d.entry.breakStart}-${d.entry.breakEnd})` : '';
+                const orari = (d.entry.inTime && d.entry.outTime) ? `${d.entry.inTime}-${d.entry.outTime}${pauseStr}` : '';
+                const info = [d.entry.client, d.entry.note].map(s => (s || '').trim()).filter(Boolean).join(' · ');
+                return [
+                    `${String(d.day).padStart(2, '0')}/${monthLabel.slice(0, 3)} ${d.dayShort}`,
+                    d.entry.type,
+                    orari,
+                    fmt(d.calc.ord),
+                    fmt(d.calc.str),
+                    fmt(d.calc.perm),
+                    fmt(d.calc.fer),
+                    fmt(d.calc.mal),
+                    info
+                ];
+            });
+
+            doc.setFontSize(9);
+            doc.text(`Totali — Ord: ${fmt(tOrd)}h | Str: ${fmt(tStr)}h | Perm: ${fmt(tPerm)}h | Ferie: ${fmt(tFer)}h | Mal: ${fmt(tMal)}h`, 14, 28);
+
+            if (typeof doc.autoTable === 'function') {
+                doc.autoTable({
+                    startY: 32,
+                    head: [['Data', 'Tipo', 'Orari', 'Ord.', 'Str.', 'Perm.', 'Ferie', 'Mal.', 'Cliente / Note']],
+                    body: rows,
+                    styles: { fontSize: 7.5, cellPadding: 1.6 },
+                    headStyles: { fillColor: [15, 23, 42] },
+                    margin: { left: 10, right: 10 }
+                });
+            }
+            return doc.output('blob');
+        }
+
+        async function sendEmailReport() {
+            const days = getMonthDays(selectedMonth);
             const [y, m] = selectedMonth.split('-').map(Number);
             const monthLabel = new Date(y, m - 1, 1).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-            const subject = encodeURIComponent(`Report Ore ${monthLabel} - ${appState.profile.name}`);
-            const body = encodeURIComponent(`Ciao,\n\necco il riepilogo ore (Paghe e Contributi) di ${monthLabel} per ${appState.profile.name}:\n- Ordinarie: ${fmt(tOrd)} h\n- Straordinari: ${fmt(tStr)} h\n- Permessi: ${fmt(tPerm)} h\n- Malattia: ${fmt(tMal)} h\n- Ferie: ${fmt(tFer)} h\n\nInviato da OrariPro v3.1.`);
+            const employeeName = appState.profile.name || currentFirebaseUser?.email || 'Dipendente';
+            const fileName = `Orari_${employeeName.replace(/\s+/g, '_')}_${selectedMonth}.pdf`;
+
+            const subjectText = `Consegna orari - ${employeeName} - ${monthLabel}`;
+            const bodyText = `Consegna orari di ${employeeName} per il mese di ${monthLabel}. Orari in allegato.`;
+
+            const pdfBlob = buildReportPDFBlob(monthLabel, employeeName, days);
+            if (pdfBlob && navigator.canShare) {
+                const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+                if (navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            title: subjectText,
+                            text: bodyText,
+                            files: [file]
+                        });
+                        showToast('PDF pronto per l\'invio email');
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+            }
+
+            if (pdfBlob) {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast('PDF scaricato: allegalo alla mail in apertura');
+            }
+
+            const subject = encodeURIComponent(subjectText);
+            const body = encodeURIComponent(bodyText);
             window.location.href = `mailto:${appState.profile.email || ''}?subject=${subject}&body=${body}`;
         }
 
@@ -1369,17 +1432,14 @@
         }
 
         async function logoutAccount() {
-            const ok = confirm("Vuoi reimpostare il profilo locale? Se sei connesso a Google, uscirai anche dall'account.");
-            if (!ok) return;
             if (currentFirebaseUser && typeof window.firebaseLogout === 'function') {
                 await window.firebaseLogout();
             }
-            appState = getDefaultState();
-            saveState(true);
-            renderAll();
+            currentFirebaseUser = null;
+            setCloudStatus('off', 'Solo locale');
+            renderImpostazioni();
             switchTab('badge');
-            openOnboardingIfNeeded();
-            showToast('Sessione locale azzerata.');
+            showToast('Disconnesso dall\'account.');
         }
 
         function openOnboardingIfNeeded() {
@@ -1399,10 +1459,7 @@
             appState.profile.lastName = last;
             appState.profile.name = `${first} ${last}`.trim();
             appState.profile.email = email;
-            appState.profile.stdIn = document.getElementById('onb-in').value || '08:30';
-            appState.profile.stdBs = document.getElementById('onb-bs').value || '12:30';
-            appState.profile.stdBe = document.getElementById('onb-be').value || '13:30';
-            appState.profile.stdOut = document.getElementById('onb-out').value || '17:30';
+
             appState.registered = true;
             saveState();
             const m = document.getElementById('onboarding-modal');

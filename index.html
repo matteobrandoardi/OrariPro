@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrariPro v3.0</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b1120, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .app { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .badge { font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; background: #0ea5e922; color: var(--accent); border: 1px solid #0ea5e955; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select, button {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.95rem;
+    }
+    button { cursor: pointer; font-weight: 600; transition: opacity .15s; }
+    button:hover { opacity: 0.92; }
+    button.primary { background: var(--accent); color: #062033; border: none; }
+    button.success { background: var(--accent-2); color: #052e16; border: none; }
+    button.warn { background: var(--warn); color: #271700; border: none; }
+    button.danger { background: var(--danger); color: #fff; border: none; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .row > * { flex: 1 1 140px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .status { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+    .status.ok { color: var(--accent-2); }
+    .status.err { color: #fca5a5; }
+    .kpi { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .hidden { display: none; }
+    .small { font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>OrariPro <span class="badge">v3.0 · GitHub Pages</span></h1>
+        <div id="headerSub" class="small">Locale sicuro + Cloud protetto da chiave</div>
+      </div>
+      <div style="min-width:220px">
+        <div id="cloudIndicator" class="small">Cloud: non configurato</div>
+        <div id="dirtyIndicator" class="small">Stato: sincronizzato</div>
+      </div>
+    </header>
+
+    <!-- Schermata Sblocco PIN -->
+    <section id="lockScreen" class="card hidden">
+      <h2>Sblocco profilo con PIN</h2>
+      <p class="small">Inserisci il PIN impostato su questo dispositivo per aprire i tuoi orari.</p>
+      <label for="unlockPin">PIN di sblocco</label>
+      <input id="unlockPin" type="password" inputmode="numeric" placeholder="Es. 1234" />
+      <div class="row">
+        <button class="primary" id="btnUnlock">Sblocca</button>
+        <button class="danger" id="btnResetSessionFromLock">Esci (mantiene URL e PIN hash)</button>
+      </div>
+      <div id="lockMsg" class="status"></div>
+    </section>
+
+    <!-- Schermata Registrazione / Accesso -->
+    <section id="authScreen" class="card hidden">
+      <h2>Accesso o recupero profilo</h2>
+      <p class="small">Puoi creare un profilo locale oppure recuperare i dati da Google Sheets usando email + chiave segreta.</p>
+      <div class="grid">
+        <div>
+          <label for="authName">Nome / Cognome</label>
+          <input id="authName" type="text" placeholder="Es. Mario Rossi" />
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" placeholder="nome@dominio.it" />
+          <label for="authRole">Ruolo</label>
+          <input id="authRole" type="text" placeholder="Es. Tecnico" />
+          <label for="authHours">Ore giornaliere target</label>
+          <input id="authHours" type="number" step="0.5" value="8" />
+          <label for="authPin">PIN locale (min 4 cifre)</label>
+          <input id="authPin" type="password" inputmode="numeric" placeholder="Es. 1234" />
+          <div class="row">
+            <button class="success" id="btnRegister">Crea / Entra in locale</button>
+          </div>
+        </div>
+        <div>
+          <label for="pullUrl">URL Web App Apps Script (/exec)</label>
+          <input id="pullUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <label for="pullEmail">Email profilo su Sheets</label>
+          <input id="pullEmail" type="email" placeholder="nome@dominio.it" />
+          <label for="pullKey">Chiave / PIN segreto verificato da Apps Script</label>
+          <input id="pullKey" type="password" placeholder="Chiave impostata su Sheets" />
+          <div class="row">
+            <button class="primary" id="btnPullCloud">Scarica da Sheets (protetto)</button>
+          </div>
+        </div>
+      </div>
+      <div id="authMsg" class="status"></div>
+    </section>
+
+    <!-- App Principale -->
+    <main id="mainApp" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <div class="small">Ore mese corrente</div>
+          <div id="kpiMonthHours" class="kpi">0.0 h</div>
+        </div>
+        <div class="card">
+          <div class="small">Giorni registrati</div>
+          <div id="kpiDays" class="kpi">0</div>
+        </div>
+        <div class="card">
+          <div class="small">Ultimo invio Cloud</div>
+          <div id="kpiLastSync" class="kpi" style="font-size:1.05rem">—</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <h2>Nuova timbratura</h2>
+        <div class="grid">
+          <div>
+            <label for="entryDate">Data</label>
+            <input id="entryDate" type="date" />
+          </div>
+          <div>
+            <label for="entryType">Tipo</label>
+            <select id="entryType">
+              <option value="Ordinario">Ordinario</option>
+              <option value="Ferie">Ferie</option>
+              <option value="Permesso">Permesso</option>
+              <option value="Malattia">Malattia</option>
+            </select>
+          </div>
+          <div>
+            <label for="entryIn">Entrata</label>
+            <input id="entryIn" type="time" value="08:30" />
+          </div>
+          <div>
+            <label for="entryOut">Uscita</label>
+            <input id="entryOut" type="time" value="17:30" />
+          </div>
+          <div>
+            <label for="entryBreak">Pausa (min)</label>
+            <input id="entryBreak" type="number" value="60" min="0" />
+          </div>
+          <div>
+            <label for="entryNote">Note</label>
+            <input id="entryNote" type="text" placeholder="Opzionale" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="success" id="btnAddEntry">Salva timbratura</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Registro presenze</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th><th>Tipo</th><th>Entrata</th><th>Uscita</th><th>Pausa</th><th>Ore</th><th>Note</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Impostazioni Cloud (protetto) &amp; Backup</h2>
+        <label for="cloudUrl">URL Web App Google Sheets (/exec) — non salvato nel repo</label>
+        <input id="cloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <label for="cloudSecretKey">Chiave segreta per doGet/doPost (opzionale se usi solo PIN locale)</label>
+        <input id="cloudSecretKey" type="password" placeholder="Chiave condivisa con Apps Script" />
+        <div class="row">
+          <label style="display:flex;align-items:center;gap:8px;margin:0">
+            <input id="cloudAutoSync" type="checkbox" style="width:auto" />
+            <span>Auto-sync alle modifiche</span>
+          </label>
+        </div>
+        <div class="row">
+          <button class="primary" id="btnSaveCloud">Salva Cloud</button>
+          <button class="success" id="btnPushCloud">Invia a Sheets</button>
+          <button class="warn" id="btnExportJson">Backup JSON</button>
+          <button id="btnImportJsonTrigger">Ripristina JSON</button>
+          <input id="importJsonFile" type="file" accept=".json" class="hidden" />
+        </div>
+        <div class="row">
+          <button id="btnLockNow">Blocca con PIN</button>
+          <button class="danger" id="btnLogoutSafe">Esci (mantiene URL e PIN hash)</button>
+        </div>
+        <div id="cloudMsg" class="status"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STATE_KEY = 'oraripro_v3_state';
+    const CLOUD_URL_KEY = 'orari_cloud_url_v3';
+    const CLOUD_PIN_HASH_KEY = 'orari_cloud_pin_hash_v3';
+
+    function defaultState() {
+      return {
+        version: '3.0',
+        registered: false,
+        unlocked: false,
+        profile: { name: '', email: '', role: '', hoursPerDay: 8 },
+        entries: [],
+        cloud: {
+          scriptUrl: localStorage.getItem(CLOUD_URL_KEY) || '',
+          pinHash: localStorage.getItem(CLOUD_PIN_HASH_KEY) || '',
+          autoSync: false,
+          dirty: false,
+          lastSync: null
+        }
+      };
+    }
+
+    async function hashPin(pin, salt = 'local-lock') {
+      const data = new TextEncoder().encode(`${salt}:${String(pin).trim()}`);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function saveCloudMeta(url, pinHash) {
+      const cleanUrl = (url || '').trim();
+      if (cleanUrl) localStorage.setItem(CLOUD_URL_KEY, cleanUrl);
+      if (pinHash) localStorage.setItem(CLOUD_PIN_HASH_KEY, pinHash);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        const base = defaultState();
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...base,
+          ...parsed,
+          profile: { ...base.profile, ...(parsed.profile || {}) },
+          entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+          cloud: { ...base.cloud, ...(parsed.cloud || {}) }
+        };
+        if (!merged.cloud.scriptUrl) merged.cloud.scriptUrl = localStorage.getItem(CLOUD_URL_KEY) || '';
+        if (!merged.cloud.pinHash) merged.cloud.pinHash = localStorage.getItem(CLOUD_PIN_HASH_KEY) || '';
+        return merged;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let sessionSecretKey = '';
+
+    function persistState() {
+      saveCloudMeta(state.cloud.scriptUrl, state.cloud.pinHash);
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function calcHours(start, end, breakMin) {
+      if (!start || !end) return 0;
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      const diff = (eh * 60 + em) - (sh * 60 + sm) - (Number(breakMin) || 0);
+      return Math.max(0, +(diff / 60).toFixed(2));
+    }
+
+    function setMsg(id, text, type = '') {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = 'status ' + type;
+    }
+
+    function render() {
+      const lockScreen = document.getElementById('lockScreen');
+      const authScreen = document.getElementById('authScreen');
+      const mainApp = document.getElementById('mainApp');
+
+      lockScreen.classList.add('hidden');
+      authScreen.classList.add('hidden');
+      mainApp.classList.add('hidden');
+
+      if (!state.registered) {
+        authScreen.classList.remove('hidden');
+        document.getElementById('pullUrl').value = state.cloud.scriptUrl || '';
+      } else if (!state.unlocked && state.cloud.pinHash) {
+        lockScreen.classList.remove('hidden');
+      } else {
+        mainApp.classList.remove('hidden');
+      }
+
+      document.getElementById('headerSub').textContent = state.registered
+        ? `${state.profile.name || 'Utente'} · ${state.profile.email || 'senza email'}`
+        : 'Locale sicuro + Cloud protetto da chiave';
+
+      document.getElementById('cloudIndicator').textContent = state.cloud.scriptUrl
+        ? 'Cloud: URL configurato'
+        : 'Cloud: non configurato';
+
+      document.getElementById('dirtyIndicator').textContent = state.cloud.dirty
+        ? 'Stato: modifiche non inviate'
+        : 'Stato: sincronizzato';
+
+      document.getElementById('cloudUrl').value = state.cloud.scriptUrl || '';
+      document.getElementById('cloudAutoSync').checked = Boolean(state.cloud.autoSync);
+      document.getElementById('kpiLastSync').textContent = state.cloud.lastSync || '—';
+
+      const nowPrefix = new Date().toISOString().slice(0, 7);
+      const monthEntries = state.entries.filter(e => (e.date || '').startsWith(nowPrefix));
+      const totalHours = monthEntries.reduce((acc, e) => acc + (Number(e.hours) || 0), 0);
+      document.getElementById('kpiMonthHours').textContent = `${totalHours.toFixed(1)} h`;
+      document.getElementById('kpiDays').textContent = String(monthEntries.length);
+
+      const tbody = document.getElementById('entriesBody');
+      tbody.innerHTML = '';
+      state.entries.slice().reverse().forEach((e) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${e.date}</td>
+          <td>${e.type}</td>
+          <td>${e.in || '-'}</td>
+          <td>${e.out || '-'}</td>
+          <td>${e.breakMin || 0}m</td>
+          <td>${e.hours}h</td>
+          <td>${e.note || ''}</td>
+          <td><button data-id="${e.id}" class="delEntry" style="padding:4px 8px;width:auto">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll('.delEntry').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.entries = state.entries.filter(x => x.id !== btn.dataset.id);
+          state.cloud.dirty = true;
+          persistState();
+          maybeAutoSync();
+        });
+      });
+    }
+
+    async function pullFromSheetsProtected(url, email, secretKey) {
+      const cleanUrl = (url || '').trim();
+      const cleanEmail = (email || '').trim().toLowerCase();
+      if (!cleanUrl || !cleanEmail || !secretKey) {
+        throw new Error('Inserisci URL /exec, email e chiave segreta.');
+      }
+      const keyHash = await hashPin(secretKey, cleanEmail);
+      const endpoint = new URL(cleanUrl);
+      endpoint.searchParams.set('email', cleanEmail);
+      endpoint.searchParams.set('key', keyHash);
+
+      const res = await fetch(endpoint.toString(), { method: 'GET' });
+      if (!res.ok) throw new Error(`Errore HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data.ok || !data.found || !data.payload) {
+        throw new Error(data.error || 'Profilo non trovato o chiave non autorizzata.');
+      }
+      sessionSecretKey = secretKey;
+      const localHash = await hashPin(secretKey, 'local-lock');
+      state.profile = { ...state.profile, ...(data.payload.profile || {}), email: cleanEmail };
+      state.entries = Array.isArray(data.payload.entries) ? data.payload.entries : [];
+      state.registered = true;
+      state.unlocked = true;
+      state.cloud.scriptUrl = cleanUrl;
+      state.cloud.pinHash = localHash;
+      state.cloud.dirty = false;
+      state.cloud.lastSync = new Date().toLocaleString('it-IT');
+      persistState();
+    }
+
+    async function pushToSheetsProtected() {
+      const url = (state.cloud.scriptUrl || '').trim();
+      const email = (state.profile.email || '').trim().toLowerCase();
+      const secret = (document.getElementById('cloudSecretKey').value || sessionSecretKey || '').trim();
+      if (!url || !email) {
+        setMsg('cloudMsg', 'Configura URL /exec e email profilo prima di inviare.', 'err');
+        return;
+      }
+      const keyHash = secret ? await hashPin(secret, email) : '';
+      const payload = {
+        email,
+        key: keyHash,
+        updated_at: new Date().toISOString(),
+        payload: { profile: state.profile, entries: state.entries }
+      };
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (secret) {
+          sessionSecretKey = secret;
+          state.cloud.pinHash = await hashPin(secret, 'local-lock');
+        }
+        state.cloud.dirty = false;
+        state.cloud.lastSync = new Date().toLocaleString('it-IT');
+        persistState();
+        setMsg('cloudMsg', 'Invio inviato a Sheets (verifica updated_at nella scheda USER).', 'ok');
+      } catch (err) {
+        setMsg('cloudMsg', 'Errore invio: ' + err.message, 'err');
+      }
+    }
+
+    function maybeAutoSync() {
+      if (state.cloud.autoSync && state.cloud.scriptUrl && state.profile.email) {
+        pushToSheetsProtected();
+      }
+    }
+
+    function logoutSafe() {
+      if (state.cloud.dirty) {
+        const ok = confirm('Ci sono modifiche non inviate a Sheets. Uscire comunque?');
+        if (!ok) return;
+      }
+      const preservedUrl = state.cloud.scriptUrl || localStorage.getItem(CLOUD_URL_KEY) || '';
+      const preservedHash = state.cloud.pinHash || localStorage.getItem(CLOUD_PIN_HASH_KEY) || '';
+      const preservedAuto = Boolean(state.cloud.autoSync);
+      sessionSecretKey = '';
+      state = {
+        ...defaultState(),
+        cloud: {
+          scriptUrl: preservedUrl,
+          pinHash: preservedHash,
+          autoSync: preservedAuto,
+          dirty: false,
+          lastSync: null
+        }
+      };
+      persistState();
+    }
+
+    // Eventi
+    document.getElementById('entryDate').value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById('btnRegister').addEventListener('click', async () => {
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const role = document.getElementById('authRole').value.trim();
+      const hoursPerDay = Number(document.getElementById('authHours').value) || 8;
+      const pin = document.getElementById('authPin').value.trim();
+      if (!email || pin.length < 4) {
+        setMsg('authMsg', 'Inserisci almeno email e un PIN di almeno 4 cifre.', 'err');
+        return;
+      }
+      state.profile = { name, email, role, hoursPerDay };
+      state.cloud.pinHash = await hashPin(pin, 'local-lock');
+      sessionSecretKey = pin;
+      state.registered = true;
+      state.unlocked = true;
+      persistState();
+    });
+
+    document.getElementById('btnPullCloud').addEventListener('click', async () => {
+      try {
+        setMsg('authMsg', 'Verifica chiave e recupero in corso...');
+        await pullFromSheetsProtected(
+          document.getElementById('pullUrl').value,
+          document.getElementById('pullEmail').value,
+          document.getElementById('pullKey').value
+        );
+      } catch (err) {
+        setMsg('authMsg', err.message, 'err');
+      }
+    });
+
+    document.getElementById('btnUnlock').addEventListener('click', async () => {
+      const pin = document.getElementById('unlockPin').value.trim();
+      const h = await hashPin(pin, 'local-lock');
+      if (h === state.cloud.pinHash) {
+        sessionSecretKey = pin;
+        state.unlocked = true;
+        document.getElementById('unlockPin').value = '';
+        setMsg('lockMsg', '');
+        persistState();
+      } else {
+        setMsg('lockMsg', 'PIN errato.', 'err');
+      }
+    });
+
+    document.getElementById('btnAddEntry').addEventListener('click', () => {
+      const date = document.getElementById('entryDate').value;
+      const type = document.getElementById('entryType').value;
+      const entryIn = document.getElementById('entryIn').value;
+      const entryOut = document.getElementById('entryOut').value;
+      const breakMin = Number(document.getElementById('entryBreak').value) || 0;
+      const note = document.getElementById('entryNote').value.trim();
+      if (!date) return;
+      state.entries.push({
+        id: String(Date.now()),
+        date,
+        type,
+        in: entryIn,
+        out: entryOut,
+        breakMin,
+        hours: calcHours(entryIn, entryOut, breakMin),
+        note
+      });
+      state.cloud.dirty = true;
+      persistState();
+      maybeAutoSync();
+    });
+
+    document.getElementById('btnSaveCloud').addEventListener('click', () => {
+      state.cloud.scriptUrl = document.getElementById('cloudUrl').value.trim();
+      state.cloud.autoSync = document.getElementById('cloudAutoSync').checked;
+      persistState();
+      setMsg('cloudMsg', 'Configurazione Cloud salvata in locale (fuori dal repo).', 'ok');
+    });
+
+    document.getElementById('btnPushCloud').addEventListener('click', pushToSheetsProtected);
+    document.getElementById('btnLockNow').addEventListener('click', () => {
+      state.unlocked = false;
+      sessionSecretKey = '';
+      persistState();
+    });
+    document.getElementById('btnLogoutSafe').addEventListener('click', logoutSafe);
+    document.getElementById('btnResetSessionFromLock').addEventListener('click', logoutSafe);
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ version: '3.0', profile: state.profile, entries: state.entries }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `OrariPro_v3.0_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    });
+
+    document.getElementById('btnImportJsonTrigger').addEventListener('click', () => {
+      document.getElementById('importJsonFile').click();
+    });
+    document.getElementById('importJsonFile').addEventListener('change', async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.profile) state.profile = { ...state.profile, ...parsed.profile };
+        if (Array.isArray(parsed.entries)) state.entries = parsed.entries;
+        state.registered = true;
+        state.unlocked = true;
+        state.cloud.dirty = true;
+        persistState();
+        setMsg('cloudMsg', 'Backup JSON ripristinato.', 'ok');
+      } catch {
+        setMsg('cloudMsg', 'File JSON non valido.', 'err');
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

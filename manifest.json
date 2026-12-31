@@ -11,9 +11,9 @@
   "lang": "it-IT",
   "icons": [
     {
-      "src": "icon.png",
-      "sizes": "any",
-      "type": "image/png+xml",
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

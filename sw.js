@@ -1,9 +1,10 @@
-const CACHE_NAME = 'oraripro-v3-1-cache-v1';
+const CACHE_NAME = 'oraripro-v3-1-cache-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +30,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Skip non-http and Firebase/Google API calls
   if (!url.protocol.startsWith('http')) return;
   if (url.hostname.includes('firestore.googleapis.com') ||
       url.hostname.includes('identitytoolkit.googleapis.com') ||
@@ -37,7 +37,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for navigation / HTML
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)
@@ -51,7 +50,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for same-origin static assets
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) =>

@@ -12,6 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -1156,17 +1157,71 @@
             });
         }
 
-        function buildReportPDFBlob(monthLabel, employeeName, days) {
+        async function buildReportPDFBlob(monthLabel, employeeName, days) {
             const jspdfLib = window.jspdf?.jsPDF;
+            const sheet = document.querySelector('#tab-report .print-sheet');
+
+            if (sheet && typeof window.html2canvas === 'function' && jspdfLib) {
+                const wasHidden = document.getElementById('tab-report')?.classList.contains('hidden');
+                const prevTab = currentTab;
+                if (wasHidden) {
+                    switchTab('report');
+                    await new Promise(r => setTimeout(r, 80));
+                }
+
+                try {
+                    const canvas = await window.html2canvas(sheet, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        logging: false
+                    });
+
+                    const pdf = new jspdfLib({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const margin = 10;
+                    const usableWidth = pageWidth - margin * 2;
+                    const usableHeight = pageHeight - margin * 2;
+
+                    const imgWidthPx = canvas.width;
+                    const imgHeightPx = canvas.height;
+                    const pxPerMm = imgWidthPx / usableWidth;
+                    const sliceHeightPx = Math.floor(usableHeight * pxPerMm);
+
+                    let offsetY = 0;
+                    let pageIndex = 0;
+                    while (offsetY < imgHeightPx) {
+                        const currentSlicePx = Math.min(sliceHeightPx, imgHeightPx - offsetY);
+                        const sliceCanvas = document.createElement('canvas');
+                        sliceCanvas.width = imgWidthPx;
+                        sliceCanvas.height = currentSlicePx;
+                        const sctx = sliceCanvas.getContext('2d');
+                        sctx.fillStyle = '#ffffff';
+                        sctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+                        sctx.drawImage(canvas, 0, offsetY, imgWidthPx, currentSlicePx, 0, 0, imgWidthPx, currentSlicePx);
+
+                        if (pageIndex > 0) pdf.addPage();
+                        const sliceHeightMm = currentSlicePx / pxPerMm;
+                        pdf.addImage(sliceCanvas.toDataURL('image/png'), 'PNG', margin, margin, usableWidth, sliceHeightMm, undefined, 'FAST');
+
+                        offsetY += currentSlicePx;
+                        pageIndex++;
+                    }
+
+                    return pdf.output('blob');
+                } finally {
+                    if (wasHidden && prevTab && prevTab !== 'report') {
+                        switchTab(prevTab);
+                    }
+                }
+            }
+
             if (!jspdfLib) return null;
             const doc = new jspdfLib({ orientation: 'portrait', unit: 'mm', format: 'a4' });
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(15);
-            doc.text(`Consegna Orari — ${employeeName}`, 14, 16);
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(10);
-            doc.text(`Mese: ${monthLabel} · Generato il ${new Date().toLocaleDateString('it-IT')}`, 14, 22);
-
+            doc.text(`${employeeName} · ${monthLabel}`, 14, 16);
             let tOrd = 0, tStr = 0, tPerm = 0, tMal = 0, tFer = 0;
             const rows = days.map(d => {
                 tOrd += d.calc.ord; tStr += d.calc.str; tPerm += d.calc.perm; tMal += d.calc.mal; tFer += d.calc.fer;
@@ -1175,23 +1230,12 @@
                 const info = [d.entry.client, d.entry.note].map(s => (s || '').trim()).filter(Boolean).join(' · ');
                 return [
                     `${String(d.day).padStart(2, '0')}/${monthLabel.slice(0, 3)} ${d.dayShort}`,
-                    d.entry.type,
-                    orari,
-                    fmt(d.calc.ord),
-                    fmt(d.calc.str),
-                    fmt(d.calc.perm),
-                    fmt(d.calc.fer),
-                    fmt(d.calc.mal),
-                    info
+                    d.entry.type, orari, fmt(d.calc.ord), fmt(d.calc.str), fmt(d.calc.perm), fmt(d.calc.fer), fmt(d.calc.mal), info
                 ];
             });
-
-            doc.setFontSize(9);
-            doc.text(`Totali — Ord: ${fmt(tOrd)}h | Str: ${fmt(tStr)}h | Perm: ${fmt(tPerm)}h | Ferie: ${fmt(tFer)}h | Mal: ${fmt(tMal)}h`, 14, 28);
-
             if (typeof doc.autoTable === 'function') {
                 doc.autoTable({
-                    startY: 32,
+                    startY: 24,
                     head: [['Data', 'Tipo', 'Orari', 'Ord.', 'Str.', 'Perm.', 'Ferie', 'Mal.', 'Cliente / Note']],
                     body: rows,
                     styles: { fontSize: 7.5, cellPadding: 1.6 },
@@ -1212,7 +1256,7 @@
             const subjectText = `Consegna orari - ${employeeName} - ${monthLabel}`;
             const bodyText = `Consegna orari di ${employeeName} per il mese di ${monthLabel}. Orari in allegato.`;
 
-            const pdfBlob = buildReportPDFBlob(monthLabel, employeeName, days);
+            const pdfBlob = await buildReportPDFBlob(monthLabel, employeeName, days);
             if (pdfBlob && navigator.canShare) {
                 const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
                 if (navigator.canShare({ files: [file] })) {

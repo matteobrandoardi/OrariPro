@@ -1,21 +1,51 @@
 {
-  "id": "/OrariPro/",
   "name": "OrariPro v3.1 — Gestione Presenze",
   "short_name": "OrariPro",
   "description": "Gestione presenze, timbrature e report mensili con sync Firestore.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#f8fafc",
   "theme_color": "#4f46e5",
-  "lang": "it-IT",
   "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/desktop-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "OrariPro su desktop — Oggi / Badge e Report"
+    },
+    {
+      "src": "./screenshots/mobile-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "OrariPro su smartphone — Timbratura rapida"
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "web+oraripro",
+      "url": "./?action=%s"
     }
   ]
 }

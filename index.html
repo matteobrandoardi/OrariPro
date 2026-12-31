@@ -307,7 +307,7 @@
                                 <option value="Festivo">Festivo</option>
                             </select>
                         </div>
-                        <button onclick="openEditModal()" class="text-xs font-bold text-[#4f46e5] hover:underline shrink-0 cursor-pointer">+ Inserisci altra data</button>
+                        
                     </div>
 
                     <!-- Dettagli rapidi di oggi (Tipo giornata, Cliente, Note) -->
@@ -315,7 +315,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 mb-1">Cliente Visitato</label>
-                                <input type="text" id="today-client" list="clients-datalist" onchange="saveTodayMeta()" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="text" id="today-client" autocomplete="off" onchange="saveTodayMeta()" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 mb-1">Note</label>
@@ -741,7 +741,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 mb-1">Cliente Visitato</label>
-                    <input type="text" id="modal-client" list="clients-datalist" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                    <input type="text" id="modal-client" autocomplete="off" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 mb-1">Note</label>
@@ -860,11 +860,8 @@
         }
 
         function refreshClientsDatalist() {
-            const set = new Set();
-            Object.values(appState.entries || {}).forEach(e => {
-                if (e.client) set.add(e.client.trim());
-            });
-            document.getElementById('clients-datalist').innerHTML = Array.from(set).sort().map(c => `<option value="${esc(c)}"></option>`).join('');
+            const dl = document.getElementById('clients-datalist');
+            if (dl) dl.innerHTML = '';
         }
 
         function getEasterDate(year) {

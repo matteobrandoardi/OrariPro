@@ -89,4 +89,1722 @@
             }
             .print-header h3 {
                 font-size: 20pt !important;
-                line-height: 1.15 !important
+                line-height: 1.15 !important;
+                font-weight: 900 !important;
+                letter-spacing: -0.02em !important;
+            }
+            .print-kpi-grid {
+                display: grid !important;
+                grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                margin-bottom: 10px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .print-kpi-grid .print-kpi-card:nth-child(1),
+            .print-kpi-grid .print-kpi-card:nth-child(2) {
+                grid-column: span 3 / span 3 !important;
+            }
+            .print-kpi-grid .print-kpi-card:nth-child(3),
+            .print-kpi-grid .print-kpi-card:nth-child(4),
+            .print-kpi-grid .print-kpi-card:nth-child(5) {
+                grid-column: span 2 / span 2 !important;
+            }
+            .print-kpi-card {
+                padding: 10px 14px !important;
+                border-radius: 10px !important;
+                box-shadow: none !important;
+            }
+            .print-kpi-card span:first-child {
+                font-size: 10pt !important;
+            }
+            .print-kpi-card span:last-child {
+                font-size: 14pt !important;
+            }
+            .print-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            .print-table thead {
+                display: table-header-group !important;
+            }
+            .print-table tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .print-table th, .print-table td {
+                padding: 4.5px 6px !important;
+                font-size: 8.8pt !important;
+                line-height: 1.25 !important;
+                border-color: #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+    <!-- Overlay drawer mobile -->
+    <div id="sidebar-backdrop" onclick="closeSidebar()" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs hidden lg:hidden no-print"></div>
+
+    <div class="app-shell min-h-screen flex">
+        <!-- ==================== SIDEBAR CHIARA ==================== -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 text-slate-700 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 no-print shrink-0">
+            <div class="p-5 space-y-6 overflow-y-auto">
+                <!-- Brand -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-[#4f46e5] text-white flex items-center justify-center shadow-md shadow-indigo-600/20 shrink-0">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15.5 14"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xl font-extrabold tracking-tight text-slate-900 leading-none">Orari<span class="text-[#4f46e5]">Pro</span></div>
+                            <div class="text-xs font-medium text-slate-500 mt-1">Gestione Presenze · v3.1</div>
+                        </div>
+                    </div>
+                    <button onclick="closeSidebar()" class="lg:hidden w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer">✕</button>
+                </div>
+
+                <!-- Menu principale -->
+                <nav class="space-y-1.5" aria-label="Menu principale">
+                    <button onclick="switchTab('badge')" id="nav-badge" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 11a4 4 0 0 1 4 4v5"></path>
+                            <path d="M8 15v5"></path>
+                            <path d="M12 7a8 8 0 0 1 8 8v5"></path>
+                            <path d="M4 15v5"></path>
+                            <path d="M12 3a12 12 0 0 1 9 4"></path>
+                            <path d="M3 7a12 12 0 0 1 4-2.8"></path>
+                        </svg>
+                        <span>Oggi / Badge</span>
+                    </button>
+
+                    <button onclick="switchTab('mese')" id="nav-mese" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>Mese &amp; Storico</span>
+                    </button>
+
+                    <button onclick="switchTab('report')" id="nav-report" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="8" y1="13" x2="16" y2="13"></line>
+                            <line x1="8" y1="17" x2="13" y2="17"></line>
+                        </svg>
+                        <span>Report &amp; PDF</span>
+                    </button>
+
+                    <button onclick="switchTab('impostazioni')" id="nav-impostazioni" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <circle cx="19" cy="11" r="2"></circle>
+                            <path d="M19 8v1"></path>
+                            <path d="M19 13v1"></path>
+                            <path d="M16.4 9.5l.9.5"></path>
+                            <path d="M20.7 12l.9.5"></path>
+                            <path d="M16.4 12.5l.9-.5"></path>
+                            <path d="M20.7 10l.9-.5"></path>
+                        </svg>
+                        <span>Impostazioni</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Footer profilo -->
+            <div class="p-4 border-t border-slate-100 space-y-2">
+                <button type="button" onclick="switchTab('impostazioni')" class="w-full flex items-center gap-3 p-2.5 rounded-2xl hover:bg-slate-50 transition-colors text-left cursor-pointer">
+                    <div id="sidebar-initials" class="w-10 h-10 rounded-full bg-[#4f46e5] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                        —
+                    </div>
+                    <div class="min-w-0">
+                        <div id="sidebar-user" class="text-sm font-bold text-slate-900 truncate">Utente</div>
+                        <div id="cloud-status-row" class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            <span id="cloud-status-text">Solo locale</span>
+                        </div>
+                    </div>
+                </button>
+                <button id="sidebar-auth-btn" type="button" onclick="firebaseLoginGoogle()" class="w-full bg-indigo-50 hover:bg-indigo-100 text-[#4f46e5] font-bold text-xs py-2 px-3 rounded-xl transition-colors cursor-pointer">
+                    🔐 Accedi con Google
+                </button>
+            </div>
+        </aside>
+
+        <!-- ==================== AREA CONTENUTO ==================== -->
+        <div class="flex-1 min-w-0 flex flex-col">
+            <!-- Pulsante drawer solo su mobile -->
+            <div id="mobile-topbar" class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 py-2.5 flex items-center justify-between no-print">
+                <button onclick="openSidebar()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center font-bold cursor-pointer" aria-label="Apri menu">
+                    ☰
+                </button>
+                <span class="text-sm font-extrabold text-slate-900">Orari<span class="text-[#4f46e5]">Pro</span> <span class="text-xs font-semibold text-slate-400">v3.1</span></span>
+                <button onclick="firebaseLoginGoogle()" id="mobile-auth-btn" class="text-[11px] font-bold text-[#4f46e5] bg-indigo-50 px-2.5 py-1.5 rounded-lg cursor-pointer">Google</button>
+            </div>
+
+            <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+                <!-- Banner stato Firebase Auth / Accesso -->
+                <div id="firebase-auth-banner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
+                    <div class="text-xs text-amber-900">
+                        <span class="font-extrabold">Sincronizzazione Firestore disattivata:</span>
+                        <span id="firebase-auth-msg">Accedi con uno degli account Google autorizzati per salvare i turni nel cloud isolato.</span>
+                    </div>
+                    <button type="button" onclick="firebaseLoginGoogle()" class="bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 rounded-xl shrink-0 cursor-pointer">
+                        Accedi con Google
+                    </button>
+                </div>
+
+                <!-- ========== TAB 1: OGGI / BADGE ========== -->
+                <section id="tab-badge" class="tab-panel space-y-5 no-print">
+                    <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 rounded-2xl p-6 text-white shadow-lg">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div>
+                                <p class="text-indigo-200 text-xs font-semibold uppercase tracking-wider">Oggi / Badge</p>
+                                <h2 id="badge-date-label" class="text-xl sm:text-2xl font-bold capitalize mt-1">Oggi</h2>
+                                <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-semibold">
+                                    <span id="badge-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    <span id="badge-status-text">Feriale</span>
+                                </div>
+                            </div>
+                            <div class="sm:text-right">
+                                <p class="text-[11px] uppercase tracking-widest text-indigo-200 font-semibold">Orario Live</p>
+                                <div id="live-clock" class="text-4xl sm:text-5xl font-extrabold tabular-nums tracking-tight mt-0.5">00:00:00</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-2 mt-6 pt-4 border-t border-white/15 text-center">
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] text-indigo-200">Ordinarie</p>
+                                <p id="today-kpi-ord" class="text-base sm:text-xl font-bold tabular-nums">0,0</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] text-sky-200">Straord.</p>
+                                <p id="today-kpi-str" class="text-base sm:text-xl font-bold text-sky-300 tabular-nums">0,0</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] text-amber-200">Permessi</p>
+                                <p id="today-kpi-perm" class="text-base sm:text-xl font-bold text-amber-300 tabular-nums">0,0</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] text-rose-200">Malattia</p>
+                                <p id="today-kpi-mal" class="text-base sm:text-xl font-bold text-rose-300 tabular-nums">0,0</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] text-emerald-200">Ferie</p>
+                                <p id="today-kpi-fer" class="text-base sm:text-xl font-bold text-emerald-300 tabular-nums">0,0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tipo Giornata -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="flex items-center gap-3 flex-1 min-w-0">
+                            <label for="today-type" class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Tipo Giornata</label>
+                            <select id="today-type" onchange="saveTodayMeta()" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Lavorativo">Lavorativo</option>
+                                <option value="Ferie">Ferie</option>
+                                <option value="Permesso">Permesso</option>
+                                <option value="Malattia">Malattia</option>
+                                <option value="Festivo">Festivo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dettagli rapidi di oggi -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Cliente Visitato</label>
+                                <input type="text" id="today-client" autocomplete="off" onchange="saveTodayMeta()" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Note</label>
+                                <input type="text" id="today-note" onchange="saveTodayMeta()" placeholder="Eventuali note..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Pulsanti Timbratura -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🟢</span>
+                                    <span class="text-sm font-bold text-slate-900">Ingresso</span>
+                                </div>
+                                <span id="btn-val-in" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('inTime')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('inTime')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('inTime')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">☕</span>
+                                    <span class="text-sm font-bold text-slate-900">Inizio Pausa Pranzo</span>
+                                </div>
+                                <span id="btn-val-bs" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('breakStart')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('breakStart')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('breakStart')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">💼</span>
+                                    <span class="text-sm font-bold text-slate-900">Fine Pausa</span>
+                                </div>
+                                <span id="btn-val-be" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('breakEnd')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('breakEnd')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('breakEnd')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🏁</span>
+                                    <span class="text-sm font-bold text-slate-900">Uscita</span>
+                                </div>
+                                <span id="btn-val-out" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('outTime')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('outTime')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('outTime')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== TAB 2: MESE & STORICO ========== -->
+                <section id="tab-mese" class="tab-panel hidden space-y-5 no-print">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900">Mese &amp; Storico</h2>
+                            <p class="text-xs text-slate-500">Tocca una giornata per modificare orari, causale o cliente</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="shiftMonth(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 flex items-center justify-center cursor-pointer">‹</button>
+                            <input type="month" id="month-selector" onchange="onMonthChange(this.value)" class="bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <button onclick="shiftMonth(1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 flex items-center justify-center cursor-pointer">›</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 border-l-4 border-l-slate-900">
+                            <p class="text-[11px] font-semibold text-slate-500">Ordinarie</p>
+                            <p id="mese-kpi-ord" class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">0,0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 border-l-4 border-l-[#4f46e5]">
+                            <p class="text-[11px] font-semibold text-indigo-700">Straordinari</p>
+                            <p id="mese-kpi-str" class="text-xl font-extrabold text-[#4f46e5] tabular-nums mt-0.5">0,0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 border-l-4 border-l-amber-400">
+                            <p class="text-[11px] font-semibold text-amber-700">Permessi</p>
+                            <p id="mese-kpi-perm" class="text-xl font-extrabold text-amber-600 tabular-nums mt-0.5">0,0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 border-l-4 border-l-rose-500">
+                            <p class="text-[11px] font-semibold text-rose-700">Malattia</p>
+                            <p id="mese-kpi-mal" class="text-xl font-extrabold text-rose-600 tabular-nums mt-0.5">0,0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 border-l-4 border-l-emerald-500 col-span-2 sm:col-span-1">
+                            <p class="text-[11px] font-semibold text-emerald-700">Ferie</p>
+                            <p id="mese-kpi-fer" class="text-xl font-extrabold text-emerald-600 tabular-nums mt-0.5">0,0</p>
+                        </div>
+                    </div>
+
+                    <div id="mese-list" class="space-y-2.5"></div>
+                </section>
+
+                <!-- ========== TAB 3: REPORT & PDF ========== -->
+                <section id="tab-report" class="tab-panel hidden space-y-5">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3 no-print">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Report &amp; PDF — Paghe e Contributi</h2>
+                                <p class="text-xs text-slate-500">Riepilogo mensile per Paghe e Contributi, invio email e grafico separato su app</p>
+                            </div>
+                            <input type="month" id="report-month-selector" onchange="onMonthChange(this.value)" class="bg-indigo-50 border border-indigo-200 text-indigo-950 rounded-xl px-3 py-2 text-sm font-bold">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button onclick="window.print()" class="bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <span>🖨️</span> Stampa / PDF
+                            </button>
+                            <button onclick="sendEmailReport()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <span>✉️</span> Invia Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Foglio Report Stampabile -->
+                    <div class="print-sheet bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                        <div class="print-header flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-slate-900 pb-2">
+                            <h3 id="report-sheet-header" class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 capitalize">Profilo · Mese</h3>
+                            <p id="report-gen-date" class="text-[10px] text-slate-500"></p>
+                        </div>
+
+                        <div class="print-kpi-grid grid grid-cols-1 sm:grid-cols-6 gap-3">
+                            <div class="print-kpi-card sm:col-span-3 bg-slate-50 rounded-xl px-4 py-3 border border-slate-200 flex items-center justify-between gap-3">
+                                <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Ordinarie</span>
+                                <span id="rep-kpi-ord" class="text-xl font-extrabold text-slate-900 tabular-nums">0,0 h</span>
+                            </div>
+                            <div class="print-kpi-card sm:col-span-3 bg-indigo-50 rounded-xl px-4 py-3 border border-indigo-200 flex items-center justify-between gap-3">
+                                <span class="text-xs font-bold text-[#4f46e5] uppercase tracking-wide">Straordinari</span>
+                                <span id="rep-kpi-str" class="text-xl font-extrabold text-[#4f46e5] tabular-nums">0,0 h</span>
+                            </div>
+                            <div class="print-kpi-card sm:col-span-2 bg-amber-50 rounded-xl px-4 py-3 border border-amber-200 flex items-center justify-between gap-3">
+                                <span class="text-xs font-bold text-amber-700 uppercase tracking-wide">Permessi</span>
+                                <span id="rep-kpi-perm" class="text-xl font-extrabold text-amber-700 tabular-nums">0,0 h</span>
+                            </div>
+                            <div class="print-kpi-card sm:col-span-2 bg-emerald-50 rounded-xl px-4 py-3 border border-emerald-200 flex items-center justify-between gap-3">
+                                <span class="text-xs font-bold text-emerald-700 uppercase tracking-wide">Ferie</span>
+                                <span id="rep-kpi-fer" class="text-xl font-extrabold text-emerald-700 tabular-nums">0,0 h</span>
+                            </div>
+                            <div class="print-kpi-card sm:col-span-2 bg-rose-50 rounded-xl px-4 py-3 border border-rose-200 flex items-center justify-between gap-3">
+                                <span class="text-xs font-bold text-rose-700 uppercase tracking-wide">Malattia</span>
+                                <span id="rep-kpi-mal" class="text-xl font-extrabold text-rose-700 tabular-nums">0,0 h</span>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="print-table w-full border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 text-left">
+                                        <th class="border border-slate-300 px-2 py-1">Data</th>
+                                        <th class="border border-slate-300 px-2 py-1">Tipo</th>
+                                        <th class="border border-slate-300 px-2 py-1">Orari</th>
+                                        <th class="border border-slate-300 px-2 py-1 text-right">Ord.</th>
+                                        <th class="border border-slate-300 px-2 py-1 text-right">Str.</th>
+                                        <th class="border border-slate-300 px-2 py-1 text-right">Perm.</th>
+                                        <th class="border border-slate-300 px-2 py-1 text-right">Ferie</th>
+                                        <th class="border border-slate-300 px-2 py-1 text-right">Mal.</th>
+                                        <th class="border border-slate-300 px-2 py-1">Cliente / Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Grafico Giornaliero (SOLO SU APP) -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 no-print">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Grafico Giornaliero (Solo App)</h3>
+                                <p class="text-xs text-slate-500">Confronto ore ordinarie e straordinari — escluso dalla stampa PDF</p>
+                            </div>
+                        </div>
+                        <div class="relative w-full h-64">
+                            <canvas id="hoursChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== TAB 4: IMPOSTAZIONI & DATI ========== -->
+                <section id="tab-impostazioni" class="tab-panel hidden space-y-5 no-print">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-base font-extrabold text-slate-900">Account Google &amp; Firestore Cloud</h2>
+                                <p class="text-xs text-slate-500">Progetto <code class="font-mono">oraripro-f9d45</code> · Documento isolato <code class="font-mono">orari_users/{uid}</code></p>
+                            </div>
+                            <span id="firestore-sync-badge" class="text-[11px] font-bold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">Non connesso</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" id="btn-google-login" onclick="firebaseLoginGoogle()" class="bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                🔐 Accedi con Google
+                            </button>
+                            <button type="button" onclick="syncFirestoreNow(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                ☁️ Sincronizza Firestore ora
+                            </button>
+                            <button type="button" id="btn-google-logout" onclick="firebaseLogout()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                Esci da Google
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">Profilo e Orario Standard (Lun–Ven)</h2>
+                            <p id="std-hours-summary" class="text-xs text-slate-500 mt-0.5">08:30–12:30 · 13:30–17:30</p>
+                        </div>
+                        <form onsubmit="saveSettings(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Nome e Cognome</label>
+                                    <input type="text" id="set-name" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-500 mb-1">Email per invio Report</label>
+                                    <input type="email" id="set-email" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Ingresso</label>
+                                    <input type="time" id="set-in" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Inizio Pausa</label>
+                                    <input type="time" id="set-bs" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Fine Pausa</label>
+                                    <input type="time" id="set-be" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Uscita</label>
+                                    <input type="time" id="set-out" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="submit" class="bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-2.5 px-6 rounded-xl shadow-sm transition-colors cursor-pointer">
+                                    Salva Impostazioni
+                                </button>
+                                <button type="button" onclick="logoutAccount()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm py-2.5 px-5 rounded-xl transition-colors cursor-pointer">
+                                    🚪 Esci
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Festività Personalizzate &amp; Comandate</h2>
+                                <p class="text-xs text-slate-500">Sabato, domenica e feste comandate (Pasqua e Pasquetta incluse) sono automatici. Aggiungi qui la festa del paese o il patrono.</p>
+                            </div>
+                            <span id="holidays-year-label" class="text-xs font-bold bg-indigo-50 text-[#4f46e5] px-3 py-1 rounded-full">2026</span>
+                        </div>
+                        <form onsubmit="addCustomHoliday(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <input type="date" id="hol-date" required class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium">
+                            <input type="text" id="hol-name" required placeholder="Es. Festa del Paese" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+                            <button type="submit" class="bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-2.5 px-4 rounded-xl shadow-sm cursor-pointer">
+                                + Aggiungi Festività
+                            </button>
+                        </form>
+                        <div id="custom-holidays-list" class="space-y-2"></div>
+                        <div class="pt-3 border-t border-slate-100">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Feste Comandate Italiane</p>
+                            <div id="national-holidays-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                        <h3 class="text-base font-extrabold text-slate-900">Esportazione &amp; Backup</h3>
+                        <p class="text-xs text-slate-500">Salva o ripristina un backup completo dei tuoi dati in JSON (sincronizzato anche su Firestore se connesso).</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" onclick="exportBackupJSON()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                ⬇️ Backup JSON
+                            </button>
+                            <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-4 rounded-xl cursor-pointer">
+                                ⬆️ Ripristina JSON
+                                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <datalist id="clients-datalist"></datalist>
+
+    <!-- ==================== MODALE REGISTRAZIONE INIZIALE ==================== -->
+    <div id="onboarding-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 space-y-5 max-h-[92vh] overflow-y-auto">
+            <div class="space-y-1 border-b border-slate-100 pb-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-[#4f46e5] text-xs font-bold">
+                    <span>☁️</span> OrariPro v3.1 · Primo Avvio
+                </div>
+                <h2 class="text-xl font-extrabold text-slate-900 pt-1">Completa il tuo profilo</h2>
+                <p class="text-xs text-slate-500">Puoi accedere con Google per sincronizzare su Firestore oppure impostare il profilo locale.</p>
+            </div>
+
+            <button type="button" onclick="firebaseLoginGoogle()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3 rounded-xl shadow-sm cursor-pointer">
+                🔐 Accedi con Google (consigliato)
+            </button>
+
+            <form onsubmit="completeOnboarding(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nome *</label>
+                        <input type="text" id="onb-first-name" required placeholder="Nome" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Cognome *</label>
+                        <input type="text" id="onb-last-name" required placeholder="Cognome" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Email per report *</label>
+                    <input type="email" id="onb-email" required placeholder="tua.email@dominio.it" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                </div>
+
+                <button type="submit" class="w-full bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm cursor-pointer">
+                    Completa registrazione e attiva
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE TIMBRATURA MANUALE (STEP 15m) ==================== -->
+    <div id="manual-punch-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="manual-punch-title" class="text-base font-extrabold text-slate-900">Inserimento Manuale</h3>
+                <button type="button" onclick="closeManualPunchModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="saveManualPunch(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Orario (step 15 minuti)</label>
+                    <input type="time" id="manual-punch-time" step="900" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold tabular-nums">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeManualPunchModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl cursor-pointer">Annulla</button>
+                    <button type="submit" class="flex-1 bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-2.5 rounded-xl cursor-pointer">Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODALE MODIFICA / INSERIMENTO GIORNO ==================== -->
+    <div id="edit-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h2 id="modal-title" class="text-base font-extrabold text-slate-900 capitalize">Modifica Giornata</h2>
+                    <p id="modal-holiday-label" class="text-xs font-semibold text-[#4f46e5] hidden"></p>
+                </div>
+                <button onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="saveModalEntry(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Data</label>
+                    <input type="date" id="modal-date" required onchange="onModalDateChange(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Tipo Giornata</label>
+                    <select id="modal-type" onchange="toggleModalTimes()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-bold">
+                        <option value="Lavorativo">Lavorativo</option>
+                        <option value="Ferie">Ferie</option>
+                        <option value="Permesso">Permesso</option>
+                        <option value="Malattia">Malattia</option>
+                        <option value="Festivo">Festivo</option>
+                    </select>
+                </div>
+
+                <div id="modal-times-container" class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase text-slate-500">Orari</span>
+                        <button type="button" onclick="applyStdToModal()" class="text-[11px] font-bold text-[#4f46e5] hover:underline cursor-pointer">Applica standard</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-slate-500">Ingresso</label>
+                            <input type="time" id="modal-in" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500">Inizio Pausa</label>
+                            <input type="time" id="modal-bs" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500">Fine Pausa</label>
+                            <input type="time" id="modal-be" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500">Uscita</label>
+                            <input type="time" id="modal-out" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Cliente Visitato</label>
+                    <input type="text" id="modal-client" autocomplete="off" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Note</label>
+                    <textarea id="modal-note" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm"></textarea>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closeEditModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-3 rounded-xl cursor-pointer">Annulla</button>
+                    <button type="submit" class="flex-1 bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl shadow-sm cursor-pointer">Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notifica -->
+    <div id="toast" class="fixed top-6 right-4 z-50 bg-emerald-600 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-xl hidden items-center gap-2 no-print">
+        <span id="toast-icon">✅</span>
+        <span id="toast-msg">Operazione completata</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'oraripro_v3_1_store';
+        let hoursChartInstance = null;
+        let selectedMonth = '2026-12';
+        let currentTab = 'badge';
+        let currentFirebaseUser = null;
+
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getDefaultState() {
+            selectedMonth = getTodayStr().slice(0, 7);
+            return {
+                registered: false,
+                profile: {
+                    firstName: '',
+                    lastName: '',
+                    name: '',
+                    email: '',
+                    stdIn: '08:30',
+                    stdBs: '12:30',
+                    stdBe: '13:30',
+                    stdOut: '17:30'
+                },
+                customHolidays: [],
+                entries: {}
+            };
+        }
+
+        function normalizeState(raw) {
+            const def = getDefaultState();
+            if (!raw || typeof raw !== 'object') return def;
+            const prof = { ...def.profile, ...(raw.profile || {}) };
+            if (!prof.name && (prof.firstName || prof.lastName)) {
+                prof.name = `${prof.firstName || ''} ${prof.lastName || ''}`.trim();
+            }
+            return {
+                registered: Boolean(raw.registered || prof.email),
+                profile: prof,
+                customHolidays: Array.isArray(raw.customHolidays) ? raw.customHolidays : [],
+                entries: (raw.entries && typeof raw.entries === 'object') ? raw.entries : {}
+            };
+        }
+
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || null;
+                if (raw) return normalizeState(JSON.parse(raw));
+            } catch (e) {}
+            return getDefaultState();
+        }
+
+        function saveState(skipCloud = false) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+            if (!skipCloud && currentFirebaseUser && typeof window.scheduleFirestoreSync === 'function') {
+                window.scheduleFirestoreSync();
+            }
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'MB').trim().split(/\s+/);
+            return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || '—';
+        }
+
+        function openSidebar() {
+            document.getElementById('sidebar').classList.remove('-translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.remove('hidden');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.add('hidden');
+        }
+
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.className = `fixed top-6 right-4 z-50 ${isError ? 'bg-rose-600' : 'bg-emerald-600'} text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl shadow-xl flex items-center gap-2 no-print`;
+            document.getElementById('toast-icon').textContent = isError ? '⚠️' : '✅';
+            document.getElementById('toast-msg').textContent = msg;
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3500);
+        }
+
+        function setCloudStatus(state, text) {
+            const dot = document.getElementById('cloud-status-dot');
+            const lbl = document.getElementById('cloud-status-text');
+            const badge = document.getElementById('firestore-sync-badge');
+            const colors = { ok: 'bg-emerald-500', sync: 'bg-amber-400', err: 'bg-rose-500', off: 'bg-slate-400' };
+            if (dot) dot.className = `w-2 h-2 rounded-full ${colors[state] || 'bg-slate-400'}`;
+            if (lbl) lbl.textContent = text;
+            if (badge) badge.textContent = text;
+        }
+
+        function refreshClientsDatalist() {
+            const dl = document.getElementById('clients-datalist');
+            if (dl) dl.innerHTML = '';
+        }
+
+        function getEasterDate(year) {
+            const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+            const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4), k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const month = Math.floor((h + l - 7 * m + 114) / 31);
+            const day = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(year, month - 1, day);
+        }
+
+        function formatDateISO(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getItalianHolidays(year) {
+            const easter = getEasterDate(year);
+            const pasquetta = new Date(easter);
+            pasquetta.setDate(easter.getDate() + 1);
+            return [
+                { date: `${year}-01-01`, name: 'Capodanno' },
+                { date: `${year}-01-06`, name: 'Epifania' },
+                { date: formatDateISO(easter), name: 'Pasqua' },
+                { date: formatDateISO(pasquetta), name: 'Pasquetta' },
+                { date: `${year}-04-25`, name: 'Festa della Liberazione' },
+                { date: `${year}-05-01`, name: 'Festa dei Lavoratori' },
+                { date: `${year}-06-02`, name: 'Festa della Repubblica' },
+                { date: `${year}-08-15`, name: 'Ferragosto' },
+                { date: `${year}-11-01`, name: 'Tutti i Santi' },
+                { date: `${year}-12-08`, name: 'Immacolata Concezione' },
+                { date: `${year}-12-25`, name: 'Natale' },
+                { date: `${year}-12-26`, name: 'Santo Stefano' }
+            ];
+        }
+
+        function getHolidayInfo(dateStr) {
+            const custom = appState.customHolidays.find(h => h.date === dateStr);
+            if (custom) return { isHoliday: true, label: custom.name, isCustom: true };
+            const d = new Date(dateStr + 'T00:00:00');
+            const nat = getItalianHolidays(d.getFullYear()).find(h => h.date === dateStr);
+            if (nat) return { isHoliday: true, label: nat.name, isCustom: false };
+            if (d.getDay() === 0) return { isHoliday: true, label: 'Domenica', isCustom: false };
+            if (d.getDay() === 6) return { isHoliday: true, label: 'Sabato', isCustom: false };
+            return { isHoliday: false, label: '', isCustom: false };
+        }
+
+        function timeToHours(t) {
+            if (!t || !t.includes(':')) return null;
+            const [h, m] = t.split(':').map(Number);
+            return (isNaN(h) || isNaN(m)) ? null : h + m / 60;
+        }
+
+        function fmt(v) { return Number(v || 0).toFixed(1).replace('.', ','); }
+        function fmtSigned(v) {
+            const n = Number(v || 0);
+            if (n === 0) return '0,0';
+            return (n > 0 ? '+' : '-') + Math.abs(n).toFixed(1).replace('.', ',');
+        }
+
+        function calcHours(entry, dateStr) {
+            const hol = getHolidayInfo(dateStr);
+            const type = entry?.type || (hol.isHoliday ? 'Festivo' : 'Lavorativo');
+            if (type === 'Ferie') return { ord: 0, str: 0, perm: 0, mal: 0, fer: 8 };
+            if (type === 'Permesso') return { ord: 0, str: 0, perm: 8, mal: 0, fer: 0 };
+            if (type === 'Malattia') return { ord: 0, str: 0, perm: 0, mal: 8, fer: 0 };
+
+            const inH = timeToHours(entry?.inTime);
+            const bsH = timeToHours(entry?.breakStart);
+            const beH = timeToHours(entry?.breakEnd);
+            const outH = timeToHours(entry?.outTime);
+
+            let worked = 0;
+            if (inH !== null && outH !== null) {
+                let span = outH - inH;
+                if (span < 0) span += 24;
+                let breakSpan = 0;
+                if (bsH !== null && beH !== null) {
+                    breakSpan = beH - bsH;
+                    if (breakSpan < 0) breakSpan += 24;
+                }
+                worked = Math.max(0, span - breakSpan);
+            }
+            if (type === 'Festivo') return { ord: 0, str: worked, perm: 0, mal: 0, fer: 0 };
+            if (worked === 0 && !entry?.inTime) return { ord: 0, str: 0, perm: 0, mal: 0, fer: 0 };
+            return {
+                ord: Math.min(8, worked),
+                str: Math.max(0, worked - 8),
+                perm: !hol.isHoliday ? Math.max(0, 8 - worked) : 0,
+                mal: 0,
+                fer: 0
+            };
+        }
+
+        function snapTo15Min(hours, minutes) {
+            const total = hours * 60 + minutes;
+            const snapped = Math.round(total / 15) * 15;
+            const wrapped = ((snapped % 1440) + 1440) % 1440;
+            const h = Math.floor(wrapped / 60);
+            const m = wrapped % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
+        function getNowTime() {
+            const d = new Date();
+            return snapTo15Min(d.getHours(), d.getMinutes());
+        }
+
+        function getEntry(dateStr) {
+            if (appState.entries[dateStr]) return appState.entries[dateStr];
+            const hol = getHolidayInfo(dateStr);
+            return { type: hol.isHoliday ? 'Festivo' : 'Lavorativo', inTime: '', breakStart: '', breakEnd: '', outTime: '', client: '', note: hol.label };
+        }
+
+        function getMonthDays(monthStr) {
+            const [y, m] = monthStr.split('-').map(Number);
+            const total = new Date(y, m, 0).getDate();
+            const list = [];
+            for (let day = 1; day <= total; day++) {
+                const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const d = new Date(y, m - 1, day);
+                const entry = getEntry(dateStr);
+                const hol = getHolidayInfo(dateStr);
+                const calc = calcHours(entry, dateStr);
+                list.push({
+                    dateStr,
+                    day,
+                    dayShort: d.toLocaleDateString('it-IT', { weekday: 'short' }).replace('.', ''),
+                    monthShort: d.toLocaleDateString('it-IT', { month: 'short' }).replace('.', ''),
+                    entry,
+                    hol,
+                    calc
+                });
+            }
+            return list;
+        }
+
+        function renderBadge() {
+            const today = getTodayStr();
+            const e = getEntry(today);
+            const hol = getHolidayInfo(today);
+            const c = calcHours(e, today);
+
+            document.getElementById('badge-date-label').textContent = new Date(today + 'T00:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('badge-status-text').textContent = hol.isHoliday ? `Festivo (${hol.label})` : `Feriale · ${e.type}`;
+            document.getElementById('badge-status-dot').className = `w-2 h-2 rounded-full ${hol.isHoliday ? 'bg-slate-300' : 'bg-emerald-400'}`;
+
+            document.getElementById('btn-val-in').textContent = e.inTime || '--:--';
+            document.getElementById('btn-val-bs').textContent = e.breakStart || '--:--';
+            document.getElementById('btn-val-be').textContent = e.breakEnd || '--:--';
+            document.getElementById('btn-val-out').textContent = e.outTime || '--:--';
+
+            document.getElementById('today-kpi-ord').textContent = fmt(c.ord);
+            document.getElementById('today-kpi-str').textContent = fmt(c.str);
+            document.getElementById('today-kpi-perm').textContent = fmt(c.perm);
+            document.getElementById('today-kpi-mal').textContent = fmt(c.mal);
+            document.getElementById('today-kpi-fer').textContent = fmt(c.fer);
+
+            document.getElementById('today-type').value = e.type;
+            document.getElementById('today-client').value = e.client || '';
+            document.getElementById('today-note').value = e.note || '';
+        }
+
+        let manualPunchField = null;
+
+        function punchNow(field) {
+            const today = getTodayStr();
+            const e = { ...getEntry(today) };
+            e[field] = getNowTime();
+            if (['Ferie', 'Malattia', 'Festivo'].includes(e.type)) e.type = 'Lavorativo';
+            appState.entries[today] = e;
+            saveState();
+            refreshClientsDatalist();
+            renderBadge();
+            showToast(`Timbrato alle ${e[field]} (step 15m)`);
+        }
+
+        function openManualPunchModal(field) {
+            manualPunchField = field;
+            const labels = {
+                inTime: 'Ingresso',
+                breakStart: 'Inizio Pausa Pranzo',
+                breakEnd: 'Fine Pausa',
+                outTime: 'Uscita'
+            };
+            const currentVal = getEntry(getTodayStr())[field] || getNowTime();
+            const [h, m] = currentVal.split(':').map(Number);
+            document.getElementById('manual-punch-title').textContent = `Manuale · ${labels[field] || 'Orario'}`;
+            document.getElementById('manual-punch-time').value = (!isNaN(h) && !isNaN(m)) ? snapTo15Min(h, m) : getNowTime();
+            const modal = document.getElementById('manual-punch-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeManualPunchModal() {
+            manualPunchField = null;
+            const modal = document.getElementById('manual-punch-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveManualPunch(e) {
+            e.preventDefault();
+            if (!manualPunchField) return;
+            const raw = document.getElementById('manual-punch-time').value;
+            if (!raw) return;
+            const [h, m] = raw.split(':').map(Number);
+            const snapped = (!isNaN(h) && !isNaN(m)) ? snapTo15Min(h, m) : raw;
+            const today = getTodayStr();
+            const entry = { ...getEntry(today) };
+            entry[manualPunchField] = snapped;
+            if (['Ferie', 'Malattia', 'Festivo'].includes(entry.type)) entry.type = 'Lavorativo';
+            appState.entries[today] = entry;
+            saveState();
+            closeManualPunchModal();
+            renderAll();
+            showToast(`Salvato ${snapped}`);
+        }
+
+        function clearPunch(field) {
+            const today = getTodayStr();
+            const e = { ...getEntry(today) };
+            e[field] = '';
+            appState.entries[today] = e;
+            saveState();
+            renderAll();
+            showToast('Timbratura cancellata');
+        }
+
+        function saveTodayMeta() {
+            const today = getTodayStr();
+            const e = { ...getEntry(today) };
+            e.type = document.getElementById('today-type').value;
+            e.client = document.getElementById('today-client').value.trim();
+            e.note = document.getElementById('today-note').value.trim();
+            appState.entries[today] = e;
+            saveState();
+            refreshClientsDatalist();
+            renderAll();
+            showToast('Dettagli di oggi salvati');
+        }
+
+        function getTypeBadge(type) {
+            const map = {
+                'Lavorativo': 'bg-indigo-100 text-indigo-700',
+                'Ferie': 'bg-emerald-100 text-emerald-800',
+                'Permesso': 'bg-amber-100 text-amber-800',
+                'Malattia': 'bg-rose-100 text-rose-700',
+                'Festivo': 'bg-slate-200 text-slate-600'
+            };
+            return map[type] || 'bg-slate-100 text-slate-600';
+        }
+
+        function renderMese() {
+            document.getElementById('month-selector').value = selectedMonth;
+            const days = getMonthDays(selectedMonth);
+            let tOrd = 0, tStr = 0, tPerm = 0, tMal = 0, tFer = 0;
+            days.forEach(d => {
+                tOrd += d.calc.ord; tStr += d.calc.str; tPerm += d.calc.perm; tMal += d.calc.mal; tFer += d.calc.fer;
+            });
+
+            document.getElementById('mese-kpi-ord').textContent = fmt(tOrd);
+            document.getElementById('mese-kpi-str').textContent = fmt(tStr);
+            document.getElementById('mese-kpi-perm').textContent = fmt(tPerm);
+            document.getElementById('mese-kpi-mal').textContent = fmt(tMal);
+            document.getElementById('mese-kpi-fer').textContent = fmt(tFer);
+
+            const listEl = document.getElementById('mese-list');
+            listEl.innerHTML = days.map(item => {
+                const isFest = item.entry.type === 'Festivo' || item.hol.isHoliday;
+                const pauseStr = (item.entry.breakStart && item.entry.breakEnd) ? ` (pausa ${item.entry.breakStart}-${item.entry.breakEnd})` : '';
+                const orari = (item.entry.inTime && item.entry.outTime)
+                    ? `${item.entry.inTime} – ${item.entry.outTime}${pauseStr}`
+                    : (item.hol.label || 'Nessuna timbratura');
+
+                const chips = [];
+                if (item.calc.ord > 0) chips.push(`<span class="px-2 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold tabular-nums">${fmtSigned(item.calc.ord)}h</span>`);
+                if (item.calc.str > 0) chips.push(`<span class="px-2 py-1 rounded-lg bg-indigo-100 text-[#4f46e5] border border-indigo-200 text-[11px] font-extrabold tabular-nums">${fmtSigned(item.calc.str)}h</span>`);
+                if (item.calc.perm > 0) chips.push(`<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold tabular-nums">-${fmt(item.calc.perm)}h</span>`);
+                if (item.calc.mal > 0) chips.push(`<span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-extrabold tabular-nums">-${fmt(item.calc.mal)}h</span>`);
+                if (item.calc.fer > 0) chips.push(`<span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold tabular-nums">-${fmt(item.calc.fer)}h</span>`);
+
+                return `
+                    <div onclick="openEditModal('${item.dateStr}')" class="bg-white hover:bg-indigo-50/40 active:scale-[0.995] transition-all rounded-2xl p-3 shadow-sm border ${isFest ? 'border-slate-200/80 bg-slate-50/70' : 'border-slate-200'} flex items-center justify-between gap-3 cursor-pointer">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-14 h-16 rounded-xl ${isFest ? 'bg-rose-50 border border-rose-200 text-rose-700' : 'bg-slate-900 text-white'} flex flex-col items-center justify-center shrink-0">
+                                <span class="text-[10px] font-bold uppercase leading-none opacity-80">${esc(item.dayShort)}</span>
+                                <span class="text-xl font-extrabold leading-tight tabular-nums">${String(item.day).padStart(2, '0')}</span>
+                                <span class="text-[10px] font-semibold uppercase leading-none opacity-80">${esc(item.monthShort)}</span>
+                            </div>
+                            <div class="min-w-0 space-y-1">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${getTypeBadge(item.entry.type)}">${esc(item.entry.type)}</span>
+                                    <span class="text-xs font-semibold text-slate-700 tabular-nums truncate">${esc(orari)}</span>
+                                </div>
+                                ${item.entry.client ? `<div class="text-xs font-bold text-slate-900 truncate">🏢 ${esc(item.entry.client)}</div>` : ''}
+                                ${item.entry.note && !item.entry.client ? `<div class="text-[11px] text-slate-500 truncate">${esc(item.entry.note)}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0 max-w-[42%] sm:max-w-none">
+                            ${chips.length ? chips.join('') : `<span class="text-[11px] font-semibold text-slate-400 px-2 py-1">—</span>`}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function shiftMonth(delta) {
+            const [y, m] = selectedMonth.split('-').map(Number);
+            const d = new Date(y, m - 1 + delta, 1);
+            selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            renderAll();
+        }
+
+        function onMonthChange(val) {
+            if (!val) return;
+            selectedMonth = val;
+            renderAll();
+        }
+
+        function renderReport() {
+            document.getElementById('report-month-selector').value = selectedMonth;
+            const days = getMonthDays(selectedMonth);
+            const [y, m] = selectedMonth.split('-').map(Number);
+            const monthLabel = new Date(y, m - 1, 1).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+            const p = appState.profile;
+
+            document.getElementById('report-sheet-header').textContent = `${p.name || 'Profilo'} · ${monthLabel}`;
+            document.getElementById('report-gen-date').textContent = `Generato il ${new Date().toLocaleDateString('it-IT')}`;
+
+            let tOrd = 0, tStr = 0, tPerm = 0, tMal = 0, tFer = 0;
+            const labels = [], dataOrd = [], dataStr = [];
+
+            const tbody = document.getElementById('report-table-body');
+            tbody.innerHTML = days.map(d => {
+                tOrd += d.calc.ord; tStr += d.calc.str; tPerm += d.calc.perm; tMal += d.calc.mal; tFer += d.calc.fer;
+                labels.push(String(d.day));
+                dataOrd.push(Number(d.calc.ord.toFixed(1)));
+                dataStr.push(Number(d.calc.str.toFixed(1)));
+
+                const pauseStr = (d.entry.breakStart && d.entry.breakEnd) ? ` (${d.entry.breakStart}-${d.entry.breakEnd})` : '';
+                const orari = (d.entry.inTime && d.entry.outTime) ? `${d.entry.inTime}-${d.entry.outTime}${pauseStr}` : '';
+                const info = [d.entry.client, d.entry.note].map(s => (s || '').trim()).filter(Boolean).join(' · ');
+                const rowBg = (d.entry.type === 'Festivo' || d.hol.isHoliday) ? 'bg-slate-50 text-slate-600' : '';
+
+                return `
+                    <tr class="${rowBg}">
+                        <td class="border border-slate-300 px-2 py-1 whitespace-nowrap font-semibold">${String(d.day).padStart(2, '0')}/${String(m).padStart(2, '0')} ${esc(d.dayShort)}</td>
+                        <td class="border border-slate-300 px-2 py-1 whitespace-nowrap">${esc(d.entry.type)}</td>
+                        <td class="border border-slate-300 px-2 py-1 tabular-nums whitespace-nowrap">${esc(orari)}</td>
+                        <td class="border border-slate-300 px-2 py-1 text-right tabular-nums">${fmt(d.calc.ord)}</td>
+                        <td class="border border-slate-300 px-2 py-1 text-right tabular-nums text-[#4f46e5] font-semibold">${fmt(d.calc.str)}</td>
+                        <td class="border border-slate-300 px-2 py-1 text-right tabular-nums text-amber-700 font-semibold">${fmt(d.calc.perm)}</td>
+                        <td class="border border-slate-300 px-2 py-1 text-right tabular-nums text-emerald-700 font-semibold">${fmt(d.calc.fer)}</td>
+                        <td class="border border-slate-300 px-2 py-1 text-right tabular-nums text-rose-700 font-semibold">${fmt(d.calc.mal)}</td>
+                        <td class="border border-slate-300 px-2 py-1 break-words max-w-[240px]">${esc(info)}</td>
+                    </tr>`;
+            }).join('');
+
+            document.getElementById('rep-kpi-ord').textContent = `${fmt(tOrd)} h`;
+            document.getElementById('rep-kpi-str').textContent = `${fmt(tStr)} h`;
+            document.getElementById('rep-kpi-perm').textContent = `${fmt(tPerm)} h`;
+            document.getElementById('rep-kpi-fer').textContent = `${fmt(tFer)} h`;
+            document.getElementById('rep-kpi-mal').textContent = `${fmt(tMal)} h`;
+
+            const ctx = document.getElementById('hoursChart').getContext('2d');
+            if (hoursChartInstance) hoursChartInstance.destroy();
+            hoursChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Ordinarie', data: dataOrd, backgroundColor: '#0f172a', borderRadius: 4 },
+                        { label: 'Straordinari', data: dataStr, backgroundColor: '#4f46e5', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, beginAtZero: true }
+                    },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        async function buildReportPDFBlob(monthLabel, employeeName, days) {
+            renderReport();
+            const jspdfLib = window.jspdf?.jsPDF;
+            const sheet = document.querySelector('#tab-report .print-sheet');
+
+            if (sheet && typeof window.html2canvas === 'function' && jspdfLib) {
+                const sandbox = document.createElement('div');
+                sandbox.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;padding:24px;box-sizing:border-box;z-index:-1;';
+                const clone = sheet.cloneNode(true);
+                clone.style.boxShadow = 'none';
+                clone.style.border = 'none';
+                clone.style.margin = '0';
+                clone.style.padding = '0';
+                clone.style.width = '100%';
+                sandbox.appendChild(clone);
+                document.body.appendChild(sandbox);
+
+                try {
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+                    const canvas = await window.html2canvas(clone, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        logging: false
+                    });
+
+                    const pdf = new jspdfLib({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                    const pageWidth = pdf.internal.pageSize.getWidth();
+                    const pageHeight = pdf.internal.pageSize.getHeight();
+                    const margin = 10;
+                    const usableWidth = pageWidth - margin * 2;
+                    const usableHeight = pageHeight - margin * 2;
+
+                    const imgWidthPx = canvas.width;
+                    const imgHeightPx = canvas.height;
+                    const pxPerMm = imgWidthPx / usableWidth;
+                    const sliceHeightPx = Math.floor(usableHeight * pxPerMm);
+
+                    let offsetY = 0;
+                    let pageIndex = 0;
+                    while (offsetY < imgHeightPx) {
+                        const currentSlicePx = Math.min(sliceHeightPx, imgHeightPx - offsetY);
+                        const sliceCanvas = document.createElement('canvas');
+                        sliceCanvas.width = imgWidthPx;
+                        sliceCanvas.height = currentSlicePx;
+                        const sctx = sliceCanvas.getContext('2d');
+                        sctx.fillStyle = '#ffffff';
+                        sctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+                        sctx.drawImage(canvas, 0, offsetY, imgWidthPx, currentSlicePx, 0, 0, imgWidthPx, currentSlicePx);
+
+                        if (pageIndex > 0) pdf.addPage();
+                        const sliceHeightMm = currentSlicePx / pxPerMm;
+                        pdf.addImage(sliceCanvas.toDataURL('image/png'), 'PNG', margin, margin, usableWidth, sliceHeightMm, undefined, 'FAST');
+
+                        offsetY += currentSlicePx;
+                        pageIndex++;
+                    }
+
+                    return pdf.output('blob');
+                } finally {
+                    sandbox.remove();
+                }
+            }
+
+            if (!jspdfLib) return null;
+            const doc = new jspdfLib({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.text(`${employeeName} · ${monthLabel}`, 14, 16);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.text(`Generato il ${new Date().toLocaleDateString('it-IT')}`, 14, 22);
+
+            let tOrd = 0, tStr = 0, tPerm = 0, tMal = 0, tFer = 0;
+            const rows = days.map(d => {
+                tOrd += d.calc.ord; tStr += d.calc.str; tPerm += d.calc.perm; tMal += d.calc.mal; tFer += d.calc.fer;
+                const pauseStr = (d.entry.breakStart && d.entry.breakEnd) ? ` (${d.entry.breakStart}-${d.entry.breakEnd})` : '';
+                const orari = (d.entry.inTime && d.entry.outTime) ? `${d.entry.inTime}-${d.entry.outTime}${pauseStr}` : '';
+                const info = [d.entry.client, d.entry.note].map(s => (s || '').trim()).filter(Boolean).join(' · ');
+                return [
+                    `${String(d.day).padStart(2, '0')}/${monthLabel.slice(0, 3)} ${d.dayShort}`,
+                    d.entry.type, orari, fmt(d.calc.ord), fmt(d.calc.str), fmt(d.calc.perm), fmt(d.calc.fer), fmt(d.calc.mal), info
+                ];
+            });
+            doc.text(`Ordinarie: ${fmt(tOrd)} h | Straordinari: ${fmt(tStr)} h | Permessi: ${fmt(tPerm)} h | Ferie: ${fmt(tFer)} h | Malattia: ${fmt(tMal)} h`, 14, 28);
+
+            if (typeof doc.autoTable === 'function') {
+                doc.autoTable({
+                    startY: 32,
+                    head: [['Data', 'Tipo', 'Orari', 'Ord.', 'Str.', 'Perm.', 'Ferie', 'Mal.', 'Cliente / Note']],
+                    body: rows,
+                    styles: { fontSize: 7.5, cellPadding: 1.6 },
+                    headStyles: { fillColor: [15, 23, 42] },
+                    margin: { left: 10, right: 10 }
+                });
+            }
+            return doc.output('blob');
+        }
+
+        async function sendEmailReport() {
+            const days = getMonthDays(selectedMonth);
+            const [y, m] = selectedMonth.split('-').map(Number);
+            const monthLabel = new Date(y, m - 1, 1).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+            const employeeName = appState.profile.name || currentFirebaseUser?.email || 'Dipendente';
+            const fileName = `Orari_${employeeName.replace(/\s+/g, '_')}_${selectedMonth}.pdf`;
+
+            const subjectText = `Consegna orari - ${employeeName} - ${monthLabel}`;
+            const bodyText = `Consegna orari di ${employeeName} per il mese di ${monthLabel}. Orari in allegato.`;
+
+            const pdfBlob = await buildReportPDFBlob(monthLabel, employeeName, days);
+            if (pdfBlob && navigator.canShare) {
+                const file = new File([pdfBlob], fileName, { type: 'application/pdf' });
+                if (navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            title: subjectText,
+                            text: bodyText,
+                            files: [file]
+                        });
+                        showToast('PDF pronto per l\'invio email');
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+            }
+
+            if (pdfBlob) {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showToast('PDF scaricato: allegalo alla mail in apertura');
+            }
+
+            const subject = encodeURIComponent(subjectText);
+            const body = encodeURIComponent(bodyText);
+            window.location.href = `mailto:${appState.profile.email || ''}?subject=${subject}&body=${body}`;
+        }
+
+        function renderFestivita() {
+            const year = Number(selectedMonth.split('-')[0]) || 2026;
+            document.getElementById('holidays-year-label').textContent = year;
+
+            const holEl = document.getElementById('custom-holidays-list');
+            holEl.innerHTML = appState.customHolidays.length
+                ? appState.customHolidays.map((h, i) => `
+                    <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5 text-xs">
+                        <span><strong class="text-amber-900">${esc(h.name)}</strong> — <span class="text-amber-700 tabular-nums">${h.date.slice(8,10)}/${h.date.slice(5,7)}/${h.date.slice(0,4)}</span></span>
+                        <button onclick="removeHoliday(${i})" class="text-rose-600 font-bold hover:underline cursor-pointer">Elimina</button>
+                    </div>`).join('')
+                : `<p class="text-xs text-slate-400">Nessuna festività personalizzata inserita.</p>`;
+
+            const natEl = document.getElementById('national-holidays-list');
+            natEl.innerHTML = getItalianHolidays(year).map(h => `
+                <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs">
+                    <span class="font-semibold text-slate-800">${esc(h.name)}</span>
+                    <span class="font-bold text-slate-500 tabular-nums">${h.date.slice(8,10)}/${h.date.slice(5,7)}</span>
+                </div>`).join('');
+        }
+
+        function renderImpostazioni() {
+            const p = appState.profile;
+            document.getElementById('sidebar-user').textContent = p.name || (currentFirebaseUser?.email || 'Da registrare');
+            document.getElementById('sidebar-initials').textContent = getInitials(p.name || currentFirebaseUser?.email);
+            document.getElementById('std-hours-summary').textContent = `Orario standard: ${p.stdIn}–${p.stdBs} · ${p.stdBe}–${p.stdOut}`;
+            document.getElementById('set-name').value = p.name;
+            document.getElementById('set-email').value = p.email || (currentFirebaseUser?.email || '');
+            document.getElementById('set-in').value = p.stdIn || '08:30';
+            document.getElementById('set-bs').value = p.stdBs || '12:30';
+            document.getElementById('set-be').value = p.stdBe || '13:30';
+            document.getElementById('set-out').value = p.stdOut || '17:30';
+
+            const loginBtn = document.getElementById('btn-google-login');
+            const logoutBtn = document.getElementById('btn-google-logout');
+            const sideBtn = document.getElementById('sidebar-auth-btn');
+            const mobBtn = document.getElementById('mobile-auth-btn');
+            const banner = document.getElementById('firebase-auth-banner');
+
+            if (currentFirebaseUser) {
+                loginBtn?.classList.add('hidden');
+                logoutBtn?.classList.remove('hidden');
+                if (sideBtn) sideBtn.textContent = `✓ ${currentFirebaseUser.email}`;
+                if (mobBtn) mobBtn.textContent = 'OK';
+                banner?.classList.add('hidden');
+            } else {
+                loginBtn?.classList.remove('hidden');
+                logoutBtn?.classList.add('hidden');
+                if (sideBtn) sideBtn.textContent = '🔐 Accedi con Google';
+                if (mobBtn) mobBtn.textContent = 'Google';
+                banner?.classList.remove('hidden');
+            }
+        }
+
+        function saveSettings(e) {
+            e.preventDefault();
+            appState.profile.name = document.getElementById('set-name').value.trim();
+            appState.profile.email = document.getElementById('set-email').value.trim();
+            appState.profile.stdIn = document.getElementById('set-in').value;
+            appState.profile.stdBs = document.getElementById('set-bs').value;
+            appState.profile.stdBe = document.getElementById('set-be').value;
+            appState.profile.stdOut = document.getElementById('set-out').value;
+            appState.registered = true;
+            saveState();
+            renderAll();
+            showToast('Impostazioni salvate!');
+        }
+
+        function addCustomHoliday(e) {
+            e.preventDefault();
+            const date = document.getElementById('hol-date').value;
+            const name = document.getElementById('hol-name').value.trim();
+            if (!date || !name) return;
+            appState.customHolidays.push({ date, name });
+            appState.customHolidays.sort((a, b) => a.date.localeCompare(b.date));
+            saveState();
+            document.getElementById('hol-date').value = '';
+            document.getElementById('hol-name').value = '';
+            renderAll();
+            showToast(`Festività "${name}" aggiunta`);
+        }
+
+        function removeHoliday(i) {
+            appState.customHolidays.splice(i, 1);
+            saveState();
+            renderAll();
+            showToast('Festività rimossa');
+        }
+
+        function exportBackupJSON() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `OrariPro_v3.1_Backup_${getTodayStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON scaricato');
+        }
+
+        function importBackupJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (data && data.entries) {
+                        appState = normalizeState(data);
+                        saveState();
+                        renderAll();
+                        showToast('Backup ripristinato!');
+                    }
+                } catch (err) { showToast('File JSON non valido', true); }
+            };
+            reader.readAsText(file);
+        }
+
+        function openEditModal(dateStr) {
+            const target = dateStr || getTodayStr();
+            fillModalForDate(target);
+            document.getElementById('edit-modal').classList.remove('hidden');
+            document.getElementById('edit-modal').classList.add('flex');
+        }
+
+        function onModalDateChange(dateStr) {
+            if (dateStr) fillModalForDate(dateStr);
+        }
+
+        function fillModalForDate(dateStr) {
+            const e = getEntry(dateStr);
+            const hol = getHolidayInfo(dateStr);
+            document.getElementById('modal-date').value = dateStr;
+            document.getElementById('modal-title').textContent = new Date(dateStr + 'T00:00:00').toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            const lbl = document.getElementById('modal-holiday-label');
+            lbl.textContent = hol.isHoliday ? `Festivo: ${hol.label}` : '';
+            lbl.classList.toggle('hidden', !hol.isHoliday);
+
+            document.getElementById('modal-type').value = e.type;
+            document.getElementById('modal-in').value = e.inTime || '';
+            document.getElementById('modal-bs').value = e.breakStart || '';
+            document.getElementById('modal-be').value = e.breakEnd || '';
+            document.getElementById('modal-out').value = e.outTime || '';
+            document.getElementById('modal-client').value = e.client || '';
+            document.getElementById('modal-note').value = e.note || '';
+            toggleModalTimes();
+        }
+
+        function closeEditModal() {
+            document.getElementById('edit-modal').classList.add('hidden');
+            document.getElementById('edit-modal').classList.remove('flex');
+        }
+
+        function toggleModalTimes() {
+            const t = document.getElementById('modal-type').value;
+            document.getElementById('modal-times-container').style.display = (t === 'Ferie' || t === 'Malattia') ? 'none' : 'block';
+        }
+
+        function applyStdToModal() {
+            document.getElementById('modal-in').value = appState.profile.stdIn || '08:30';
+            document.getElementById('modal-bs').value = appState.profile.stdBs || '12:30';
+            document.getElementById('modal-be').value = appState.profile.stdBe || '13:30';
+            document.getElementById('modal-out').value = appState.profile.stdOut || '17:30';
+        }
+
+        function saveModalEntry(e) {
+            e.preventDefault();
+            const d = document.getElementById('modal-date').value;
+            const type = document.getElementById('modal-type').value;
+            const hide = (type === 'Ferie' || type === 'Malattia');
+            appState.entries[d] = {
+                type,
+                inTime: hide ? '' : document.getElementById('modal-in').value,
+                breakStart: hide ? '' : document.getElementById('modal-bs').value,
+                breakEnd: hide ? '' : document.getElementById('modal-be').value,
+                outTime: hide ? '' : document.getElementById('modal-out').value,
+                client: document.getElementById('modal-client').value.trim(),
+                note: document.getElementById('modal-note').value.trim()
+            };
+            saveState();
+            selectedMonth = d.slice(0, 7);
+            closeEditModal();
+            renderAll();
+            showToast('Giornata salvata!');
+        }
+
+        async function logoutAccount() {
+            if (currentFirebaseUser && typeof window.firebaseLogout === 'function') {
+                await window.firebaseLogout();
+            }
+            currentFirebaseUser = null;
+            setCloudStatus('off', 'Solo locale');
+            renderImpostazioni();
+            switchTab('badge');
+            showToast('Disconnesso dall\'account.');
+        }
+
+        function openOnboardingIfNeeded() {
+            if (!appState.registered && !currentFirebaseUser) {
+                const m = document.getElementById('onboarding-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+        }
+
+        function completeOnboarding(e) {
+            e.preventDefault();
+            const first = document.getElementById('onb-first-name').value.trim();
+            const last = document.getElementById('onb-last-name').value.trim();
+            const email = document.getElementById('onb-email').value.trim();
+            appState.profile.firstName = first;
+            appState.profile.lastName = last;
+            appState.profile.name = `${first} ${last}`.trim();
+            appState.profile.email = email;
+
+            appState.registered = true;
+            saveState();
+            const m = document.getElementById('onboarding-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            renderAll();
+            showToast(`Benvenuto ${appState.profile.name}!`);
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const panel = document.getElementById(`tab-${tab}`);
+            if (panel) panel.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-item').forEach(b => {
+                b.className = 'nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer';
+            });
+            const active = document.getElementById(`nav-${tab}`);
+            if (active) active.className = 'nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold bg-[#eef2ff] text-[#4f46e5] transition-all cursor-pointer';
+
+            closeSidebar();
+            if (tab === 'badge') renderBadge();
+            if (tab === 'mese') renderMese();
+            if (tab === 'report') renderReport();
+            if (tab === 'impostazioni') renderImpostazioni();
+        }
+
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+        }
+
+        function renderAll() {
+            refreshClientsDatalist();
+            renderImpostazioni();
+            renderFestivita();
+            renderBadge();
+            renderMese();
+            renderReport();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('live-clock').textContent = new Date().toLocaleTimeString('it-IT');
+            setInterval(() => {
+                document.getElementById('live-clock').textContent = new Date().toLocaleTimeString('it-IT');
+            }, 1000);
+            setCloudStatus('off', 'Solo locale');
+            renderAll();
+            switchTab('badge');
+            openOnboardingIfNeeded();
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        });
+    </script>
+
+    <!-- ==================== FIREBASE AUTH (GOOGLE) + FIRESTORE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, doc, getDoc, setDoc, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3G9v-r_xPawdGAnqWOCl7sjbDwwxR2rQ",
+            authDomain: "oraripro-f9d45.firebaseapp.com",
+            projectId: "oraripro-f9d45",
+            storageBucket: "oraripro-f9d45.firebasestorage.app",
+            messagingSenderId: "798506991414",
+            appId: "1:798506991414:web:fb107a71a74c38bbdebd97",
+            measurementId: "G-MNDJDLD10B"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+
+        let syncTimer = null;
+
+        async function pullFirestore(uid) {
+            const ref = doc(db, "orari_users", uid);
+            const snap = await getDoc(ref);
+            if (snap.exists()) {
+                const data = snap.data();
+                if (data && data.payload) {
+                    appState = normalizeState({
+                        ...data.payload,
+                        registered: true,
+                        profile: {
+                            ...(data.payload.profile || {}),
+                            email: auth.currentUser?.email || data.payload.profile?.email || ''
+                        }
+                    });
+                    saveState(true);
+                }
+            } else if (appState.registered) {
+                await pushFirestore(true);
+            }
+            const m = document.getElementById('onboarding-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+            renderAll();
+            setCloudStatus('ok', 'Firestore sincronizzato');
+        }
+
+        async function pushFirestore(force = false) {
+            const user = auth.currentUser;
+            if (!user) return;
+            setCloudStatus('sync', 'Sync Firestore...');
+            try {
+                const ref = doc(db, "orari_users", user.uid);
+                await setDoc(ref, {
+                    uid: user.uid,
+                    email: user.email,
+                    updatedAt: serverTimestamp(),
+                    payload: {
+                        registered: true,
+                        profile: {
+                            ...appState.profile,
+                            name: appState.profile.name || user.displayName || '',
+                            email: user.email
+                        },
+                        customHolidays: appState.customHolidays || [],
+                        entries: appState.entries || {}
+                    }
+                }, { merge: true });
+                setCloudStatus('ok', 'Firestore sincronizzato');
+                if (force) showToast('Sincronizzato con Firestore');
+            } catch (err) {
+                setCloudStatus('err', 'Accesso negato');
+                const msgEl = document.getElementById('firebase-auth-msg');
+                if (msgEl) msgEl.textContent = `Accesso Firestore negato per ${user.email}: verifica le Regole Firestore.`;
+                showToast('Errore Firestore: verifica email nelle Regole', true);
+            }
+        }
+
+        window.scheduleFirestoreSync = function () {
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => pushFirestore(false), 700);
+        };
+
+        window.syncFirestoreNow = async function (force = true) {
+            if (!auth.currentUser) {
+                await window.firebaseLoginGoogle();
+                return;
+            }
+            await pushFirestore(force);
+        };
+
+        window.firebaseLoginGoogle = async function () {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                showToast('Accesso Google annullato o non riuscito', true);
+            }
+        };
+
+        window.firebaseLogout = async function () {
+            try {
+                if (auth.currentUser) await pushFirestore(false);
+                await signOut(auth);
+            } catch (err) {}
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            currentFirebaseUser = user || null;
+            if (user) {
+                if (!appState.profile.name && user.displayName) {
+                    appState.profile.name = user.displayName;
+                }
+                appState.profile.email = user.email || appState.profile.email;
+                appState.registered = true;
+                renderImpostazioni();
+                try {
+                    await pullFirestore(user.uid);
+                } catch (err) {
+                    setCloudStatus('err', 'Regole Firestore');
+                    const msgEl = document.getElementById('firebase-auth-msg');
+                    if (msgEl) msgEl.textContent = `Accesso negato per ${user.email}: aggiungi l'email nelle Regole Firestore.`;
+                    showToast('Email non autorizzata nelle Regole Firestore', true);
+                    await signOut(auth);
+                }
+            } else {
+                setCloudStatus('off', 'Solo locale');
+                renderImpostazioni();
+                openOnboardingIfNeeded();
+            }
+        });
+    </script>
+</body>
+</html>

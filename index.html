@@ -1261,18 +1261,40 @@
 
             if (sheet && typeof window.html2canvas === 'function' && jspdfLib) {
                 const sandbox = document.createElement('div');
-                sandbox.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;padding:24px;box-sizing:border-box;z-index:-1;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;';
+                sandbox.style.cssText = [
+                    'position:fixed',
+                    'left:-10000px',
+                    'top:0',
+                    'width:794px',
+                    'background:#ffffff',
+                    'padding:28px',
+                    'box-sizing:border-box',
+                    'z-index:-1',
+                    'font-family:Inter,Arial,sans-serif',
+                    '-webkit-font-smoothing:antialiased'
+                ].join(';');
+
                 const clone = sheet.cloneNode(true);
                 clone.style.boxShadow = 'none';
                 clone.style.border = 'none';
                 clone.style.margin = '0';
                 clone.style.padding = '0';
                 clone.style.width = '100%';
+
+                clone.querySelectorAll('.overflow-x-auto').forEach(el => {
+                    el.style.overflow = 'visible';
+                });
+
                 const cloneTable = clone.querySelector('.print-table');
                 if (cloneTable) {
-                    cloneTable.style.tableLayout = 'fixed';
+                    cloneTable.style.tableLayout = 'auto';
                     cloneTable.style.width = '100%';
+                    cloneTable.style.borderCollapse = 'collapse';
+                    cloneTable.querySelectorAll('th, td').forEach(cell => {
+                        cell.style.boxSizing = 'border-box';
+                    });
                 }
+
                 sandbox.appendChild(clone);
                 document.body.appendChild(sandbox);
 
@@ -1281,8 +1303,8 @@
                         await document.fonts.ready;
                     }
                     const canvas = await window.html2canvas(clone, {
-                        scale: 2,
-                        windowWidth: 794,
+                        scale: 1.5,
+                        windowWidth: 1280,
                         useCORS: true,
                         backgroundColor: '#ffffff',
                         logging: false
@@ -1598,7 +1620,7 @@
             setCloudStatus('off', 'Solo locale');
             renderImpostazioni();
             switchTab('badge');
-            showToast('Disconnesso dall\'account.');
+            showToast('Disconnesso dall'account.');
         }
 
         function openOnboardingIfNeeded() {

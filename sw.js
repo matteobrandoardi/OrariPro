@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oraripro-v3-1-cache-v3';
+const CACHE_NAME = 'oraripro-v3-1-cache-v5';
 const APP_SHELL = [
   './',
   './index.html',

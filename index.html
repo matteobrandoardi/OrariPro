@@ -295,81 +295,95 @@
                         </div>
                     </div>
 
-                    <!-- 4 Pulsanti Timbratura Rapida -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <button onclick="punchNow('inTime')" class="bg-white hover:bg-indigo-50/60 active:scale-95 transition-all rounded-2xl p-4 shadow-sm border border-slate-200 text-left space-y-2 cursor-pointer">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xl">🟢</span>
-                                <span id="btn-val-in" class="text-sm font-bold text-slate-500 tabular-nums">--:--</span>
-                            </div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-900">Ingresso</p>
-                                <p class="text-[11px] text-slate-500">Timbra ora inizio</p>
-                            </div>
-                        </button>
-
-                        <button onclick="punchNow('breakStart')" class="bg-white hover:bg-amber-50/60 active:scale-95 transition-all rounded-2xl p-4 shadow-sm border border-slate-200 text-left space-y-2 cursor-pointer">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xl">☕</span>
-                                <span id="btn-val-bs" class="text-sm font-bold text-slate-500 tabular-nums">--:--</span>
-                            </div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-900">Inizio Pausa</p>
-                                <p class="text-[11px] text-slate-500">Pausa pranzo</p>
-                            </div>
-                        </button>
-
-                        <button onclick="punchNow('breakEnd')" class="bg-white hover:bg-sky-50/60 active:scale-95 transition-all rounded-2xl p-4 shadow-sm border border-slate-200 text-left space-y-2 cursor-pointer">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xl">💼</span>
-                                <span id="btn-val-be" class="text-sm font-bold text-slate-500 tabular-nums">--:--</span>
-                            </div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-900">Fine Pausa</p>
-                                <p class="text-[11px] text-slate-500">Rientro turno</p>
-                            </div>
-                        </button>
-
-                        <button onclick="punchNow('outTime')" class="bg-white hover:bg-emerald-50/60 active:scale-95 transition-all rounded-2xl p-4 shadow-sm border border-slate-200 text-left space-y-2 cursor-pointer">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xl">🏁</span>
-                                <span id="btn-val-out" class="text-sm font-bold text-slate-500 tabular-nums">--:--</span>
-                            </div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-900">Uscita</p>
-                                <p class="text-[11px] text-slate-500">Fine giornata</p>
-                            </div>
-                        </button>
+                    <!-- Tipo Giornata (mantenuto) -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="flex items-center gap-3 flex-1 min-w-0">
+                            <label for="today-type" class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Tipo Giornata</label>
+                            <select id="today-type" onchange="saveTodayMeta()" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Lavorativo">Lavorativo</option>
+                                <option value="Ferie">Ferie</option>
+                                <option value="Permesso">Permesso</option>
+                                <option value="Malattia">Malattia</option>
+                                <option value="Festivo">Festivo</option>
+                            </select>
+                        </div>
+                        <button onclick="openEditModal()" class="text-xs font-bold text-[#4f46e5] hover:underline shrink-0 cursor-pointer">+ Inserisci altra data</button>
                     </div>
 
-                    <!-- Dettagli rapidi di oggi -->
+                    <!-- Dettagli rapidi di oggi (Tipo giornata, Cliente, Note) -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="text-sm font-bold text-slate-900">Dettagli Giornata di Oggi</h3>
-                            <div class="flex items-center gap-3">
-                                <button onclick="openEditModal(getTodayStr())" class="text-xs font-bold text-[#4f46e5] hover:underline cursor-pointer">Modifica orari</button>
-                                <button onclick="openEditModal()" class="text-xs font-bold text-slate-600 hover:underline cursor-pointer">+ Inserisci altra data</button>
-                            </div>
-                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-500 mb-1">Tipo Giornata</label>
-                                <select id="today-type" onchange="saveTodayMeta()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <option value="Lavorativo">Lavorativo</option>
-                                    <option value="Ferie">Ferie</option>
-                                    <option value="Permesso">Permesso</option>
-                                    <option value="Malattia">Malattia</option>
-                                    <option value="Festivo">Festivo</option>
-                                </select>
-                            </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-500 mb-1">Cliente Visitato</label>
                                 <input type="text" id="today-client" list="clients-datalist" onchange="saveTodayMeta()" placeholder="Es. Cliente A..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                             </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 mb-1">Note</label>
+                                <input type="text" id="today-note" onchange="saveTodayMeta()" placeholder="Eventuali note..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-500 mb-1">Note</label>
-                            <input type="text" id="today-note" onchange="saveTodayMeta()" placeholder="Eventuali note..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+
+                    <!-- 4 Pulsanti Timbratura con Ora (step 15m), Manuale e Cancella -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🟢</span>
+                                    <span class="text-sm font-bold text-slate-900">Ingresso</span>
+                                </div>
+                                <span id="btn-val-in" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('inTime')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('inTime')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('inTime')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">☕</span>
+                                    <span class="text-sm font-bold text-slate-900">Inizio Pausa Pranzo</span>
+                                </div>
+                                <span id="btn-val-bs" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('breakStart')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('breakStart')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('breakStart')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">💼</span>
+                                    <span class="text-sm font-bold text-slate-900">Fine Pausa</span>
+                                </div>
+                                <span id="btn-val-be" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('breakEnd')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('breakEnd')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('breakEnd')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🏁</span>
+                                    <span class="text-sm font-bold text-slate-900">Uscita</span>
+                                </div>
+                                <span id="btn-val-out" class="text-base font-extrabold text-slate-800 tabular-nums">--:--</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="punchNow('outTime')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">⏱️ Ora</button>
+                                <button type="button" onclick="openManualPunchModal('outTime')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">✏️ Manuale</button>
+                                <button type="button" onclick="clearPunch('outTime')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2 rounded-xl cursor-pointer">🗑️ Cancella</button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -652,6 +666,26 @@
         </div>
     </div>
 
+    <!-- ==================== MODALE TIMBRATURA MANUALE (STEP 15m) ==================== -->
+    <div id="manual-punch-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="manual-punch-title" class="text-base font-extrabold text-slate-900">Inserimento Manuale</h3>
+                <button type="button" onclick="closeManualPunchModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="saveManualPunch(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Orario (step 15 minuti)</label>
+                    <input type="time" id="manual-punch-time" step="900" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold tabular-nums">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeManualPunchModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm py-2.5 rounded-xl cursor-pointer">Annulla</button>
+                    <button type="submit" class="flex-1 bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-sm py-2.5 rounded-xl cursor-pointer">Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODALE MODIFICA / INSERIMENTO GIORNO ==================== -->
     <div id="edit-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4 no-print">
         <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto p-5 space-y-4">
@@ -688,19 +722,19 @@
                     <div class="grid grid-cols-2 gap-3">
                         <div>
                             <label class="block text-[11px] text-slate-500">Ingresso</label>
-                            <input type="time" id="modal-in" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <input type="time" id="modal-in" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                         <div>
                             <label class="block text-[11px] text-slate-500">Inizio Pausa</label>
-                            <input type="time" id="modal-bs" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <input type="time" id="modal-bs" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                         <div>
                             <label class="block text-[11px] text-slate-500">Fine Pausa</label>
-                            <input type="time" id="modal-be" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <input type="time" id="modal-be" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                         <div>
                             <label class="block text-[11px] text-slate-500">Uscita</label>
-                            <input type="time" id="modal-out" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
+                            <input type="time" id="modal-out" step="900" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-bold">
                         </div>
                     </div>
                 </div>
@@ -927,9 +961,18 @@
             };
         }
 
+        function snapTo15Min(hours, minutes) {
+            const total = hours * 60 + minutes;
+            const snapped = Math.round(total / 15) * 15;
+            const wrapped = ((snapped % 1440) + 1440) % 1440;
+            const h = Math.floor(wrapped / 60);
+            const m = wrapped % 60;
+            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        }
+
         function getNowTime() {
             const d = new Date();
-            return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+            return snapTo15Min(d.getHours(), d.getMinutes());
         }
 
         function getEntry(dateStr) {
@@ -987,6 +1030,8 @@
             document.getElementById('today-note').value = e.note || '';
         }
 
+        let manualPunchField = null;
+
         function punchNow(field) {
             const today = getTodayStr();
             const e = { ...getEntry(today) };
@@ -996,7 +1041,59 @@
             saveState();
             refreshClientsDatalist();
             renderBadge();
-            showToast(`Timbrato alle ${e[field]}`);
+            showToast(`Timbrato alle ${e[field]} (step 15m)`);
+        }
+
+        function openManualPunchModal(field) {
+            manualPunchField = field;
+            const labels = {
+                inTime: 'Ingresso',
+                breakStart: 'Inizio Pausa Pranzo',
+                breakEnd: 'Fine Pausa',
+                outTime: 'Uscita'
+            };
+            const currentVal = getEntry(getTodayStr())[field] || getNowTime();
+            const [h, m] = currentVal.split(':').map(Number);
+            document.getElementById('manual-punch-title').textContent = `Manuale · ${labels[field] || 'Orario'}`;
+            document.getElementById('manual-punch-time').value = (!isNaN(h) && !isNaN(m)) ? snapTo15Min(h, m) : getNowTime();
+            const modal = document.getElementById('manual-punch-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeManualPunchModal() {
+            manualPunchField = null;
+            const modal = document.getElementById('manual-punch-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveManualPunch(e) {
+            e.preventDefault();
+            if (!manualPunchField) return;
+            const raw = document.getElementById('manual-punch-time').value;
+            if (!raw) return;
+            const [h, m] = raw.split(':').map(Number);
+            const snapped = (!isNaN(h) && !isNaN(m)) ? snapTo15Min(h, m) : raw;
+            const today = getTodayStr();
+            const entry = { ...getEntry(today) };
+            entry[manualPunchField] = snapped;
+            if (['Ferie', 'Malattia', 'Festivo'].includes(entry.type)) entry.type = 'Lavorativo';
+            appState.entries[today] = entry;
+            saveState();
+            closeManualPunchModal();
+            renderAll();
+            showToast(`Salvato ${snapped}`);
+        }
+
+        function clearPunch(field) {
+            const today = getTodayStr();
+            const e = { ...getEntry(today) };
+            e[field] = '';
+            appState.entries[today] = e;
+            saveState();
+            renderAll();
+            showToast('Timbratura cancellata');
         }
 
         function saveTodayMeta() {
@@ -1008,7 +1105,7 @@
             appState.entries[today] = e;
             saveState();
             refreshClientsDatalist();
-            renderBadge();
+            renderAll();
             showToast('Dettagli di oggi salvati');
         }
 

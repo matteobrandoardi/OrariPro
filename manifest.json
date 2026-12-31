@@ -1,0 +1,20 @@
+{
+  "name": "OrariPro v3.1 — Gestione Presenze",
+  "short_name": "OrariPro",
+  "description": "Gestione presenze, timbrature e report mensili con sync Firestore.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "lang": "it-IT",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
